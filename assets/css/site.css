@@ -50,9 +50,9 @@ h1, h2, h3, h4 { font-family: var(--title); font-weight: 400; line-height: 1.15;
 .brand span { font: 28px var(--title); text-shadow: 0 3px 0 var(--ink), 0 0 1px var(--ink); white-space: nowrap; }
 .brand b { color: var(--pumpkin); font-weight: 400; }
 .topnav { display: flex; gap: 6px; margin-left: 10px; }
-.topnav a { color: var(--cream); text-decoration: none; font: 18px var(--title); padding: 6px 12px; border-radius: 10px; }
+.topnav a { color: var(--cream); text-decoration: none; font: 18px var(--title); padding: 6px 12px; border-radius: 10px; white-space: nowrap; }
 .topnav a:hover, .topnav a.on { background: rgba(255, 246, 226, .14); color: #fff; }
-.search { margin-left: auto; position: relative; }
+.search { margin-left: auto; position: relative; min-width: 0; flex: 0 1 auto; }
 .search input {
   width: 280px; height: 40px; padding: 0 14px 0 38px; border-radius: 12px; border: 3px solid var(--green);
   background: var(--cream-hi) no-repeat 12px center / 16px; color: var(--ink); font: 15px var(--text); outline: none;
@@ -123,7 +123,8 @@ main.page code:not(pre code) { overflow-wrap: anywhere; font: 14px var(--mono); 
   text-decoration: none; color: var(--ink); font-weight: 400; transition: transform .12s, border-color .12s, box-shadow .12s;
 }
 a.card:hover { transform: translateY(-3px); border-color: var(--green); box-shadow: 0 6px 0 rgba(72, 120, 42, .35); color: var(--ink); }
-.card h3 { margin: 6px 0 4px !important; font-size: 22px; }
+.card { container-type: inline-size; }
+.card h3, main.page .card h3 { margin: 6px 0 4px !important; font-size: min(22px, 9.5cqi); overflow-wrap: anywhere; }  /* long names shrink to fit */
 .card p { margin: 0; color: var(--muted); font-size: 15px; }
 .card .emoji { font-size: 30px; line-height: 1; }
 
@@ -248,6 +249,18 @@ footer.site a { color: var(--cream-hi); }
 
 /* ---------------------------------------------------------------- small screens */
 @media (max-width: 1180px) { .layout { grid-template-columns: var(--sidebar) minmax(0, 1fr); } .toc { display: none; } }
+/* narrow desktops / tablets in landscape: a smaller top bar so the menu and search still fit */
+@media (max-width: 1180px) and (min-width: 901px) {
+  .topbar { gap: 12px; padding: 0 16px; }
+  .brand { gap: 8px; }
+  .brand span { font-size: 23px; }
+  .topnav { gap: 2px; margin-left: 0; }
+  .topnav a { font-size: 16px; padding: 6px 8px; }
+  .brand, .topnav { flex: none; }
+  .search { flex: 0 1 240px; }
+  .search input { width: 100%; }
+  .search kbd { display: none; }
+}
 @media (max-width: 900px) {
   .layout, .layout.wide { grid-template-columns: 1fr; }
   .sidebar { position: fixed; inset: 72px auto 0 0; width: 290px; max-height: none; padding: 14px; z-index: 30; transform: translateX(-110%); transition: transform .2s; }
@@ -292,12 +305,14 @@ footer.site a { color: var(--cream-hi); }
  .download-btn { font-size: 21px; }
  .project-head { flex-direction: column; gap: 12px; }
  .project-emoji { font-size: 44px; padding: 10px; }
- .project-head h1 { font-size: 32px; }
+ .project-head h1 { font-size: min(32px, 10.5vw); overflow-wrap: anywhere; }
+ .project-head > div { min-width: 0; }
  .home-body { padding: 0 10px 40px; }
  .grid { grid-template-columns: 1fr; gap: 12px; }
  .card { padding: 12px 16px; }
  .card .emoji { font-size: 24px; float: left; margin: 2px 12px 0 0; }
- .card h3 { font-size: 19px; }
+ .card h3, main.page .card h3 { font-size: min(19px, 8.5cqi); }
+ .tree { font-size: 12.5px; padding: 12px 14px; }
  .api { padding: 14px 14px; border-left-width: 6px; }
  .api .meta { grid-template-columns: 1fr; gap: 2px; }
  .api .meta > b { margin-top: 6px; }

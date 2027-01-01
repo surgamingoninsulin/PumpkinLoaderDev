@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PumpkinMovement · PumpkinLoaderDev</title>
+<meta name="description" content="Walk a bit faster and hold Left Shift to sprint around your farm.">
+<link rel="icon" href="../assets/img/icon.png">
+<link rel="stylesheet" href="../assets/css/site.css?v=4">
+</head>
+<body class="home" data-root="../" data-page="projects/pumpkinmovement.html">
+
+<div class="home-body">
+<main class="page project" style="margin-top:40px">
+  <div class="crumbs"><a href="../about.html">About me</a> › PumpkinMovement</div>
+  <div class="project-head">
+    <span class="project-emoji">🏃</span>
+    <div>
+      <span class="pill dll">DLL MOD</span>
+      <h1>PumpkinMovement</h1>
+      <p class="lead">Walk a bit faster and hold Left Shift to sprint around your farm.</p>
+    </div>
+  </div>
+  <div class="project-actions">
+    <div class="download"><a class="btn download-btn" data-release="surgamingoninsulin/PumpkinMovement" data-asset="zip" data-file="PumpkinMovement.zip" href="https://github.com/surgamingoninsulin/PumpkinMovement/releases/latest">⬇️ Download PumpkinMovement</a><small data-release-note>Downloads PumpkinMovement-&lt;version&gt;.zip, the newest version, from GitHub</small></div>
+    <a class="btn" href="https://github.com/surgamingoninsulin/PumpkinMovement" target="_blank" rel="noopener">🐙 View on GitHub</a>
+  </div>
+  <div class="facts"><div><span>Type</span><b>DLL mod</b></div><div><span>PumpkinLoader</span><b>0.7.0 or newer</b></div><div><span>Pumpkin Days</span><b>1.0.6</b></div><div><span>Needs</span><b>PumpkinCamera</b></div><div><span>License</span><b>GPL-3.0</b></div></div>
+<h2>What it does</h2>
+<p>You walk <b>1.2x</b> faster, and holding <b>Left Shift</b> while you move makes you sprint at <b>1.6x</b>. The speeds multiply whatever speed the game sets, so swimming and the game's other speed changes still work. Shift does not sprint while you type in the chat.</p>
+<h2>Needs PumpkinCamera</h2>
+<p>PumpkinMovement needs <a href="pumpkincamera.html">PumpkinCamera</a>. PumpkinLoader 0.7.8 and newer install it for you when you install PumpkinMovement from <b>GET MODS</b>, and turn both on. If you add PumpkinMovement by hand without PumpkinCamera, its card turns <b>purple</b> and it does not load until PumpkinCamera is installed.</p>
+<h2>Install</h2>
+<ol class="steps">
+  <li><strong>The easy way</strong>Open <code>PumpkinLoader.exe</code>, go to <b>MANAGE MODS → GET MODS</b>, pick <b>PumpkinMovement</b> and install it.</li>
+  <li><strong>By hand</strong>Press <b>Download</b> above and unzip it into <code>&lt;game&gt;\PumpkinOnline\Binaries\Win64\PumpkinLoader\Mods\PumpkinMovement\</code>. The folder must hold <code>PumpkinMovement.dll</code>, <code>mod.json</code> and <code>movement.ini</code>.</li>
+  <li><strong>Play</strong>Start the game with <b>LAUNCH GAME</b> (or Play in Steam). The loader's <b>CONSOLE</b> shows that the mod loaded.</li>
+</ol>
+<h2>Controls</h2>
+<table><tr><th>Key</th><th>Action</th></tr><tr><td>Walking</td><td>1.2x the game's speed</td></tr><tr><td><b>Left Shift</b> (hold while moving)</td><td>Sprint: 1.6x the game's speed</td></tr></table>
+<p>Console command: <code>speed</code> shows the speeds; <code>speed off</code> / <code>speed on</code> switches the mod.</p>
+<h2>Settings: movement.ini</h2>
+<table><tr><th>Setting</th><th>Default</th><th>What it does</th></tr><tr><td><code>WalkMultiplier</code></td><td>1.2</td><td>Walking speed, times the game's own speed (1.0 = unchanged)</td></tr><tr><td><code>SprintMultiplier</code></td><td>1.6</td><td>Speed while the sprint key is held</td></tr><tr><td><code>Sprint</code></td><td>0xA0</td><td>Sprint key, a Windows virtual-key code (0xA0 = Left Shift)</td></tr></table>
+<p>In multiplayer the host decides the speed: the mod works fully when you play alone or host the game.</p>
+<h2>Build it yourself</h2>
+<p>You need CMake 3.20+, Visual Studio (MSVC x64) and a copy of <a href="https://github.com/surgamingoninsulin/PumpkinLoader">PumpkinLoader</a> for its headers.</p>
+<pre data-lang="bat">cmake -B build -A x64
+cmake --build build --config Release</pre>
+<p>On every push to <code>main</code>, GitHub Actions builds the mod and publishes a release with the zip.</p>
+</main>
+</div>
+
+<script src="../assets/js/api-data.js?v=4"></script>
+<script src="../assets/js/site.js?v=4"></script>
+</body>
+</html>
