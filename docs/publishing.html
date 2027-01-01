@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Publishing · PumpkinLoaderDev</title>
+<link rel="icon" href="../assets/img/icon.png">
+<link rel="stylesheet" href="../assets/css/site.css?v=4">
+</head>
+<body data-root="../" data-page="docs/publishing.html">
+<main class="page">
+  <div class="crumbs"><a href="../index.html">Home</a> › Tools &amp; sharing</div>
+  <h1>Publishing your mod</h1>
+  <p class="lead">Put your mod on GitHub and every PumpkinLoader player can find it in <b>GET MODS</b> and install it with one click.</p>
+
+  <h2 id="get-listed">Get listed in GET MODS</h2>
+  <p>GET MODS searches GitHub for public repositories with the topic <code>pumpkinloader-mod</code>.</p>
+  <ol class="steps">
+    <li><strong>Make the repository public</strong>GitHub search only finds public repositories.</li>
+    <li><strong>Add the topic <code>pumpkinloader-mod</code></strong>On your repository page, click the ⚙️ next to <b>About</b>, type <code>pumpkinloader-mod</code> (lowercase, with a dash) in <b>Topics</b> and save.</li>
+    <li><strong>Put mod.json at the root</strong>PumpkinLoader reads <code>mod.json</code> from the root of your default branch, including <code>LoaderVersion</code>. Without it your mod shows up red.</li>
+    <li><strong>Publish a release with a .zip</strong>Installing downloads the first <code>.zip</code> of your latest release.</li>
+  </ol>
+<pre data-lang="bat" data-file="GitHub CLI">
+gh repo edit you/MyMod --add-topic pumpkinloader-mod
+</pre>
+
+  <h2 id="the-zip">The release zip</h2>
+  <p>Put the mod's files at the <b>root</b> of the zip, not in a subfolder:</p>
+<div class="tree">MyMod-1.0.0.zip
+├─ mod.json
+├─ MyMod.dll       <span class="c">← C++ mods: the built DLL</span>
+├─ main.lua        <span class="c">← Lua mods</span>
+├─ config.ini
+└─ assets\</div>
+  <div class="warn"><p>No release? Then PumpkinLoader downloads the repository's source instead. That's fine for Lua and content mods, but a C++ mod needs its built DLL, so always make a release.</p></div>
+
+  <h2 id="auto-release">Automatic releases</h2>
+  <p>The Pumpkin mods use a GitHub Actions workflow that makes a new release on <b>every push</b> to <code>main</code>: it reads <code>Version</code> from mod.json, raises the last number when that version was already released (1.0.0 → 1.0.1), commits that back, builds the zip and publishes it.</p>
+<pre data-lang="text" data-file=".github/workflows/release.yml (Lua / content mod)">
+name: Build and release
+on:
+  push:
+    branches: [main]
+    paths-ignore: ["**.md", "LICENSE", ".github/**"]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: release
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Pick the version
+        id: meta
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          v=$(sed -nE 's/.*"Version"[[:space:]]*:[[:space:]]*"([^"]*)".*/\1/p' mod.json | head -n1)
+          bumped=false
+          while gh release view "v$v" >/dev/null 2>&1; do
+            IFS=. read -r a b c <<< "$v"; v="$a.${b:-0}.$(( ${c:-0} + 1 ))"; bumped=true
+          done
+          $bumped && sed -i -E "0,/(\"Version\"[[:space:]]*:[[:space:]]*\")[^\"]*\"/s//\1$v\"/" mod.json
+          echo "version=$v" >> "$GITHUB_OUTPUT"; echo "bumped=$bumped" >> "$GITHUB_OUTPUT"
+      - name: Build zip
+        run: zip -r "MyMod-${{ steps.meta.outputs.version }}.zip" mod.json main.lua lib
+      - name: Commit the new version
+        id: commit
+        run: |
+          if [ "${{ steps.meta.outputs.bumped }}" = "true" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -am "Version ${{ steps.meta.outputs.version }} [skip ci]" && git push origin HEAD:main
+          fi
+          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+      - name: Publish release
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          gh release create "v${{ steps.meta.outputs.version }}" "MyMod-${{ steps.meta.outputs.version }}.zip" \
+            --title "MyMod ${{ steps.meta.outputs.version }}" --target "${{ steps.commit.outputs.sha }}" --generate-notes
+</pre>
+  <div class="note"><p>Because the workflow commits the new version back, run <code>git pull</code> before your next push. For a C++ mod, build the DLL first on a <code>windows-latest</code> runner (see <a href="https://github.com/surgamingoninsulin/PumpkinCamera" target="_blank" rel="noopener">PumpkinCamera</a>'s workflow).</p></div>
+
+  <h2 id="checklist">Checklist</h2>
+  <ul>
+    <li>☐ Repository is public</li>
+    <li>☐ Topic <code>pumpkinloader-mod</code> added</li>
+    <li>☐ <code>mod.json</code> at the root, with <code>LoaderVersion</code> and <code>GameVersion</code></li>
+    <li>☐ A release with a <code>.zip</code> holding the files at its root</li>
+    <li>☐ A README that says what the mod does and how to use it</li>
+  </ul>
+</main>
+<script src="../assets/js/api-data.js?v=4"></script>
+<script src="../assets/js/site.js?v=4"></script>
+</body>
+</html>

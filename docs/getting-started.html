@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Getting started · PumpkinLoaderDev</title>
+<link rel="icon" href="../assets/img/icon.png">
+<link rel="stylesheet" href="../assets/css/site.css?v=4">
+</head>
+<body data-root="../" data-page="docs/getting-started.html">
+<main class="page">
+  <div class="crumbs"><a href="../index.html">Home</a> › Start here</div>
+  <h1>Getting started</h1>
+  <p class="lead">Install PumpkinLoader, make a tiny mod, and see it run in the game. Takes about five minutes.</p>
+
+  <h2 id="install">1. Install PumpkinLoader</h2>
+  <ol class="steps">
+    <li><strong>Download</strong>Get the latest <code>PumpkinLoader.exe</code> from the <a href="https://github.com/surgamingoninsulin/PumpkinLoader/releases" target="_blank" rel="noopener">GitHub releases</a>.</li>
+    <li><strong>Close the game and press INSTALL</strong>The loader finds Pumpkin Days through Steam, downloads the newest files and sets the Steam launch option for you. When a newer version is out, the button says <b>UPDATE</b>.</li>
+    <li><strong>Play</strong>Press <b>LAUNCH GAME</b> (or Play in Steam). The game now starts with mods.</li>
+  </ol>
+  <figure class="shot"><img loading="lazy" width="960" height="640" src="../assets/img/loader-main.webp" alt="PumpkinLoader main window"></figure>
+  <div class="tip"><p>Want to start the plain game for a moment? Add <code>-nomods</code> after <code>%command%</code> in the Steam launch options.</p></div>
+
+  <h2 id="where-mods-live">2. Where mods live</h2>
+  <p>Every mod is one folder inside the loader's <code>Mods</code> folder. <b>MANAGE MODS › Open Mods Folder</b> takes you there.</p>
+<div class="tree">Pumpkin Online\PumpkinOnline\Binaries\Win64\
+└─ PumpkinLoader\
+   ├─ PumpkinLoader.log        <span class="c">← everything the loader and mods write</span>
+   └─ Mods\
+      ├─ HelloFarm\            <span class="c">← one folder per mod</span>
+      │  ├─ mod.json           <span class="c">← required: name, version, what to load</span>
+      │  └─ main.lua
+      └─ PumpkinCamera\
+         ├─ mod.json
+         ├─ PumpkinCamera.dll
+         └─ config.ini</div>
+
+  <h2 id="make-a-mod">3. Make your first mod</h2>
+  <p>Create the folder <code>Mods\HelloFarm</code> and put two files in it.</p>
+<pre data-lang="json" data-file="Mods/HelloFarm/mod.json">
+{
+  "Name": "HelloFarm",
+  "Version": "1.0.0",
+  "LoaderVersion": "0.7.0",
+  "GameVersion": "1.0.6",
+  "Author": "You",
+  "Description": "My first mod: says hello.",
+  "Lua": "main.lua"
+}
+</pre>
+<pre data-lang="lua" data-file="Mods/HelloFarm/main.lua">
+-- PumpkinLoader runs this file once, when the game starts.
+print(ModName .. " is loaded!")          -- shows in PumpkinLoader.log and the CONSOLE
+
+-- A console command: type "hello Sam" on the loader's CONSOLE page.
+AddCommand("hello", "says hello in the game chat", function(args)
+  local who = args ~= "" and args or "farmer"
+  ChatPrint("Hello, " .. who .. "!")      -- needs a loaded save
+end)
+</pre>
+
+  <h2 id="test-it">4. Test it</h2>
+  <ol class="steps">
+    <li><strong>Start the game</strong>Press <b>LAUNCH GAME</b> and load a save.</li>
+    <li><strong>Open the console</strong>In PumpkinLoader press <b>CONSOLE</b>. You'll see <code>[HelloFarm] HelloFarm is loaded!</code>.</li>
+    <li><strong>Run your command</strong>Type <code>hello Sam</code> and press Enter. "Hello, Sam!" appears in the game chat.</li>
+  </ol>
+  <figure class="shot"><img loading="lazy" width="960" height="640" src="../assets/img/loader-console.webp" alt="The CONSOLE page"></figure>
+  <div class="note"><p>Changed your Lua file? Restart the game: mods are loaded once at start-up.</p></div>
+
+  <h2 id="what-next">What next?</h2>
+  <div class="grid">
+    <a class="card" href="mod-json.html"><span class="emoji">🧾</span><h3>mod.json</h3><p>All the fields, and which mod loads first.</p></a>
+    <a class="card" href="content-mods.html"><span class="emoji">🎨</span><h3>Content mods</h3><p>New textures and sounds without code.</p></a>
+    <a class="card" href="lua-mods.html"><span class="emoji">📜</span><h3>Lua mods</h3><p>Hooks, timers and game objects.</p></a>
+    <a class="card" href="tools.html"><span class="emoji">🔎</span><h3>Find things to mod</h3><p>Use <code>dump</code> to see every object.</p></a>
+  </div>
+</main>
+<script src="../assets/js/api-data.js?v=4"></script>
+<script src="../assets/js/site.js?v=4"></script>
+</body>
+</html>

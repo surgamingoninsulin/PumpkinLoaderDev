@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Console, log & dump · PumpkinLoaderDev</title>
+<link rel="icon" href="../assets/img/icon.png">
+<link rel="stylesheet" href="../assets/css/site.css?v=4">
+</head>
+<body data-root="../" data-page="docs/tools.html">
+<main class="page">
+  <div class="crumbs"><a href="../index.html">Home</a> › Tools &amp; sharing</div>
+  <h1>Console, log &amp; dump</h1>
+  <p class="lead">Modding is mostly finding things: which object holds the value, which function runs when. These tools show you.</p>
+
+  <h2 id="console">The CONSOLE page</h2>
+  <p>Press <b>CONSOLE</b> in PumpkinLoader.exe while the game runs. It shows the live log and takes commands. Up/Down brings back earlier commands.</p>
+  <figure class="shot"><img loading="lazy" width="960" height="640" src="../assets/img/loader-console.webp" alt="The CONSOLE page of PumpkinLoader"></figure>
+  <table>
+    <tr><th>Command</th><th>What it does</th></tr>
+    <tr><td><code>help</code></td><td>Lists every command, including the ones mods added.</td></tr>
+    <tr><td><code>mods</code></td><td>Lists the installed mods and what each one loaded (C++, Lua, content, game-data).</td></tr>
+    <tr><td><code>dump</code></td><td>Writes <code>ObjectDump.txt</code>: every loaded object (see below).</td></tr>
+    <tr><td><code>ground</code></td><td>Shows what's under the player and which footstep sound type it uses.</td></tr>
+  </table>
+  <p>Your own commands: <a href="../api/lua.html#AddCommand"><code>AddCommand</code></a> in Lua, <a href="../api/c-api.html#AddConsoleCommand"><code>AddConsoleCommand</code></a> in C++.</p>
+
+  <h2 id="log">PumpkinLoader.log</h2>
+  <p>Everything goes here: which mods loaded, errors, and every <code>print</code> / <code>Log</code> from mods, each line with the mod's name in front. Open it with <b>Open Log</b> on the main page. It's next to the <code>Mods</code> folder.</p>
+<pre data-lang="text" data-file="PumpkinLoader.log">
+Loading mods (2 found):
+  HelloFarm 1.0.0 by You: Lua loaded
+[HelloFarm] HelloFarm is loaded!
+  MyCppMod 1.0.0 by You: C++ loaded
+[MyCppMod] ready (API v4) in ...\PumpkinLoader\Mods\MyCppMod
+</pre>
+
+  <h2 id="dump">dump and ObjectDump.txt</h2>
+  <p><code>dump</code> writes one line per loaded object: its number, its class and its full path. The path is what <code>FindObject</code>, <code>HookFunction</code> and <code>ReplaceTexture</code> take.</p>
+<pre data-lang="text" data-file="ObjectDump.txt">
+1203 | BlueprintGeneratedClass | /Game/Blueprints/Farming/Farming_Plot.Farming_Plot_C
+1207 | Function | /Game/Blueprints/Farming/Farming_Plot.Farming_Plot_C:WaterCrop
+1211 | Function | /Game/Blueprints/Farming/Farming_Plot.Farming_Plot_C:SeasonCheck
+48213 | Texture2D | /Game/Textures/Icons/Crops/Potato.Potato
+</pre>
+  <ol class="steps">
+    <li><strong>Be where it happens</strong>Load a save and go to the place or open the screen you want to mod: only <b>loaded</b> objects are in the dump.</li>
+    <li><strong>Type <code>dump</code></strong>The file appears next to the log (it's big: search it, don't scroll).</li>
+    <li><strong>Search by name</strong>Look for <code>| Function |</code> lines to find things to hook, <code>| Texture2D |</code> for pictures.</li>
+  </ol>
+  <div class="tip"><p>Function paths use <code>:</code> before the function name, and names can have spaces: <code>.../Chat_System.Chat_System_C:Send Chat Message Server</code>.</p></div>
+
+  <h2 id="loader-ini">PumpkinLoader.ini</h2>
+  <p>The loader's own settings, next to the log:</p>
+<pre data-lang="ini" data-file="PumpkinLoader.ini">
+[General]
+; 1 = write ObjectDump.txt (every loaded object) about 15 s after start. Useful for modders.
+DumpObjectsOnStart=0
+; 1 = open the PumpkinLoader console window next to the game (log + commands).
+Console=1
+
+[Debug]
+; Log the first call of every function whose path contains this text, e.g. Chat
+; (shows which game functions really run; leave empty for normal play).
+TraceFunctions=
+</pre>
+  <p><code>TraceFunctions</code> is the fastest way to learn which function runs when you do something: set it to a word like <code>Farm</code>, play, and read the log.</p>
+</main>
+<script src="../assets/js/api-data.js?v=4"></script>
+<script src="../assets/js/site.js?v=4"></script>
+</body>
+</html>

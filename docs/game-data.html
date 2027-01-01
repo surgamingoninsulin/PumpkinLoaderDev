@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Game data tables · PumpkinLoaderDev</title>
+<link rel="icon" href="../assets/img/icon.png">
+<link rel="stylesheet" href="../assets/css/site.css?v=4">
+</head>
+<body data-root="../" data-page="docs/game-data.html">
+<main class="page">
+  <div class="crumbs"><a href="../index.html">Home</a> › Kinds of mods</div>
+  <h1>Game data tables <span class="pill content">GAMEDATA</span></h1>
+  <p class="lead">Pumpkin Days keeps crops, seeds, items and prices in data tables, and can read changes to them from JSON files. PumpkinLoader lets every mod add its own changes, all at once.</p>
+
+  <h2 id="why">Why PumpkinLoader helps</h2>
+  <p>The game's own modding (<code>PumpkinOnline\Content\Modding</code>) runs only <b>one profile</b> at a time, so two data mods can't be used together. With PumpkinLoader, any mod can ship a <code>GameData</code> folder. Each time the game starts, PumpkinLoader.exe merges them into one profile:</p>
+  <ol class="steps">
+    <li><strong>Your own profile first</strong>The profile you had selected in <code>Modding_Settings.txt</code> is the base.</li>
+    <li><strong>Then every mod, in LoadOrder</strong>Rows with the same <code>RowName</code> are combined <b>field by field</b>: a later mod wins only on the fields it sets. New rows are added.</li>
+    <li><strong>The result is selected</strong>It's written to the profile <code>PumpkinLoader</code>, and the game loads that.</li>
+  </ol>
+
+  <h2 id="layout">Folder layout</h2>
+  <p><code>GameData</code> is laid out exactly like a game profile:</p>
+<div class="tree">Mods\BetterPotatoes\
+├─ mod.json
+└─ GameData\
+   └─ Blueprints\
+      └─ Data_Tables\
+         ├─ Farming_Crops_Data.json   <span class="c">← crops: seasons, growth, harvest</span>
+         └─ Seed_Crops.json           <span class="c">← which seed grows which crop</span></div>
+
+  <h2 id="example">Example: potatoes that regrow</h2>
+<pre data-lang="json" data-file="GameData/Blueprints/Data_Tables/Farming_Crops_Data.json">
+{
+  "Rows": [
+    { "RowName": "Potato", "CanRegrow": true, "CropsPerHarvest": 3 }
+  ]
+}
+</pre>
+  <p>Only write the fields you change: everything else keeps the game's value (or the value an earlier mod set).</p>
+
+  <h2 id="crops">Crop fields</h2>
+  <p>Rows of <code>Farming_Crops_Data</code> (from the game's files):</p>
+  <table>
+    <tr><th>Field</th><th>What it does</th></tr>
+    <tr><td><code>Seasons</code></td><td>The seasons the crop grows in: <code>Spring</code>, <code>Summer</code>, <code>Fall</code>, <code>Winter</code>. Out of season it wilts.</td></tr>
+    <tr><td><code>HoursBetweenStages</code></td><td>Game hours from one growth stage to the next.</td></tr>
+    <tr><td><code>CanRegrow</code></td><td>Keeps growing after a harvest.</td></tr>
+    <tr><td><code>CropsPerHarvest</code></td><td>How many you pick each time.</td></tr>
+    <tr><td><code>StaminaToHarvest</code></td><td>Stamina it costs to harvest.</td></tr>
+    <tr><td><code>BaseHitsRequired</code></td><td>Hits to harvest (trees).</td></tr>
+    <tr><td><code>IsTree</code></td><td>Whether it's a tree.</td></tr>
+    <tr><td><code>Meshes</code></td><td>The 3D model of each stage: Seed, Sprout, Leaf, Flower, Fruit, Wilting, Dead.</td></tr>
+  </table>
+
+  <h2 id="check">Check what happened</h2>
+  <ul>
+    <li><code>Mod_Profiles\PumpkinLoader\_made_by_PumpkinLoader.txt</code> lists every table merged and which mod it came from. Files that aren't valid JSON are listed as <b>SKIPPED</b>.</li>
+    <li>The game writes its own logs to <code>Mod_Profiles\PumpkinLoader\Logs</code>.</li>
+    <li>Starting with <code>-nomods</code> selects your own profile again.</li>
+  </ul>
+  <div class="warn"><p>Row names and field names must match the game's exactly (<code>Potato</code>, not <code>potato</code>). A wrong name is simply ignored by the game.</p></div>
+</main>
+<script src="../assets/js/api-data.js?v=4"></script>
+<script src="../assets/js/site.js?v=4"></script>
+</body>
+</html>

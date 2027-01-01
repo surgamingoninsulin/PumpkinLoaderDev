@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>C++ mods · PumpkinLoaderDev</title>
+<link rel="icon" href="../assets/img/icon.png">
+<link rel="stylesheet" href="../assets/css/site.css?v=4">
+</head>
+<body data-root="../" data-page="docs/cpp-mods.html">
+<main class="page">
+  <div class="crumbs"><a href="../index.html">Home</a> › Kinds of mods</div>
+  <h1>C++ mods <span class="pill dll">DLL</span></h1>
+  <p class="lead">A C++ mod is a DLL that PumpkinLoader loads into the game. It gets the full <a href="../api/c-api.html">PumpkinLoader API</a>, runs at native speed, and can do anything: cameras, hotkeys, new systems, your own UI.</p>
+
+  <h2 id="you-need">What you need</h2>
+  <ul>
+    <li><b>Visual Studio 2022 or newer</b> with "Desktop development with C++" (the MSVC x64 compiler). The game is 64-bit Windows, so the DLL must be too.</li>
+    <li><b>CMake</b> (comes with Visual Studio).</li>
+    <li>A checkout of <a href="https://github.com/surgamingoninsulin/PumpkinLoader" target="_blank" rel="noopener">PumpkinLoader</a>: you only need its <code>include\PumpkinLoader</code> folder (header-only).</li>
+  </ul>
+
+  <h2 id="smallest-mod">The smallest C++ mod</h2>
+<div class="tree">MyCppMod\
+├─ CMakeLists.txt
+├─ mod.json
+└─ src\
+   └─ MyCppMod.cpp</div>
+<pre data-lang="cpp" data-file="src/MyCppMod.cpp">
+#include &lt;PumpkinLoader/PLHelpers.hpp&gt;   // also includes PumpkinLoader.h
+
+static const char* kMod = "MyCppMod";
+
+// Runs about every frame on the game thread.
+static void Tick(void*, float /*dt*/) {
+    if (!pl::KeyPressed(VK_F6)) return;             // once per press, only when the game is in front
+    PL_Object* me = pl::LocalCharacter();           // null in menus / while loading
+    if (!me) return;
+    if (float* st = pl::Field&lt;float&gt;(me, "Stamina")) {
+        *st = 100.0f;
+        pl::Api()-&gt;ChatPrint("[MyCppMod] Stamina refilled!");
+    }
+}
+
+// The one export PumpkinLoader looks for.
+extern "C" __declspec(dllexport) int PL_ModInit(const PL_API* api, const char* modDir) {
+    pl::Init(api);
+    api-&gt;OnTick(Tick, nullptr);
+    pl::Logf(kMod, "ready (API v%u) in %s", api-&gt;version, modDir);
+    return 0;   // 0 = started fine
+}
+</pre>
+<pre data-lang="json" data-file="mod.json">
+{
+  "Name": "MyCppMod",
+  "Version": "1.0.0",
+  "LoaderVersion": "0.7.0",
+  "GameVersion": "1.0.6",
+  "Author": "You",
+  "Description": "F6 refills your stamina.",
+  "Dll": "MyCppMod.dll"
+}
+</pre>
+
+  <h2 id="build-it">Build it</h2>
+<pre data-lang="cmake" data-file="CMakeLists.txt">
+cmake_minimum_required(VERSION 3.20)
+project(MyCppMod LANGUAGES CXX)
+
+set(CMAKE_CXX_STANDARD 20)
+# Static runtime: players don't need a Visual C++ Redistributable.
+set(CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreaded$&lt;$&lt;CONFIG:Debug&gt;:Debug&gt;")
+
+set(PUMPKINLOADER_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../PumpkinLoader" CACHE PATH "PumpkinLoader checkout")
+
+add_library(MyCppMod SHARED src/MyCppMod.cpp)
+target_include_directories(MyCppMod PRIVATE "${PUMPKINLOADER_DIR}/include")
+target_compile_definitions(MyCppMod PRIVATE WIN32_LEAN_AND_MEAN NOMINMAX)
+target_compile_options(MyCppMod PRIVATE /W4 /permissive- /utf-8)
+</pre>
+<pre data-lang="bat" data-file="Developer Command Prompt">
+cmake -S . -B build -A x64
+cmake --build build --config Release
+</pre>
+  <p>Copy <code>build\Release\MyCppMod.dll</code> and <code>mod.json</code> into <code>Mods\MyCppMod\</code>, start the game, load a save and press F6.</p>
+  <div class="tip"><p>The <a href="examples.html">example mods</a> have a CMake setup that puts the finished mod folder (DLL + mod.json + config) in <code>build\mods\</code> for you.</p></div>
+
+  <h2 id="rules">The golden rules</h2>
+  <table>
+    <tr><th>Rule</th><th>Why</th></tr>
+    <tr><td>Call the API only on the game thread</td><td>Inside <code>PL_ModInit</code>, hooks, <code>OnTick</code> and console commands. Other threads can crash the game.</td></tr>
+    <tr><td>Check every pointer</td><td><code>LocalCharacter()</code> is null in menus; <code>FindObject</code> is null until the object loads.</td></tr>
+    <tr><td>Don't keep objects forever</td><td>Loading a save or a level removes objects. Look them up again (the helpers cache the cheap parts for you).</td></tr>
+    <tr><td>Keep hooks fast</td><td>Especially <code>HookProcessEvent</code>: it runs thousands of times a second.</td></tr>
+    <tr><td>Check <code>api-&gt;version</code></td><td>Before using a function added in a later API version.</td></tr>
+  </table>
+
+  <h2 id="common-jobs">Common jobs</h2>
+  <h3 class="toc" id="call-a-function">Call a game function</h3>
+<pre data-lang="cpp">
+pl::Call getLocation(pl::Fn("/Script/Engine.Actor:K2_GetActorLocation"));
+if (getLocation) {
+    pl::Vec3 at = getLocation.Run(me).Get&lt;pl::Vec3&gt;("ReturnValue");
+    pl::Logf(kMod, "you are at %.0f %.0f %.0f", at.x, at.y, at.z);
+}
+</pre>
+  <h3 class="toc" id="hook-a-function">Hook a game function</h3>
+<pre data-lang="cpp">
+static int OnChat(void*, PL_Object* self, PL_Object* fn, void* params) {
+    pl::Logf(kMod, "chat message sent");
+    return 0;   // 1 = skip the game's own function
+}
+// in PL_ModInit:
+api-&gt;HookFunction("/Game/BPChatSystem/Blueprints/Chat_System.Chat_System_C:Send Chat Message Server",
+                  OnChat, nullptr, nullptr);
+</pre>
+  <h3 class="toc" id="console-command">Add a console command</h3>
+<pre data-lang="cpp">
+static void OnWhere(void*, const char* args) { /* ... */ }
+// in PL_ModInit (API v3+):
+if (api-&gt;version &gt;= 3) api-&gt;AddConsoleCommand(kMod, "where", "shows where you are", OnWhere, nullptr);
+</pre>
+  <h3 class="toc" id="read-settings">Read settings</h3>
+<pre data-lang="ini" data-file="config.ini">
+[Keys]
+Refill=0x75   ; F6
+
+[Settings]
+Amount=100
+</pre>
+<pre data-lang="cpp">
+std::string ini = std::string(modDir) + "\\config.ini";
+int   key    = pl::IniKey(ini, "Keys", "Refill", VK_F6);
+float amount = pl::IniFloat(ini, "Settings", "Amount", 100.0f);
+</pre>
+  <p>Ship a <code>config.ini</code> and players get a <a href="settings.html">settings form</a> in the loader for free.</p>
+
+  <h2 id="debugging">Debugging</h2>
+  <ul>
+    <li>Log a lot with <code>pl::Logf</code>: the CONSOLE page shows it live.</li>
+    <li>A failed start shows as <code>C++ init failed, code N</code> in the log (your <code>PL_ModInit</code> returned N).</li>
+    <li><code>could not load MyCppMod.dll (error 126)</code> means a missing dependency: build with the static runtime as above.</li>
+  </ul>
+  <div class="warn"><p>A C++ mod runs as native code inside the game. Only install DLL mods from people you trust, and tell your players what your mod does.</p></div>
+</main>
+<script src="../assets/js/api-data.js?v=4"></script>
+<script src="../assets/js/site.js?v=4"></script>
+</body>
+</html>

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PumpkinSteps · PumpkinLoaderDev</title>
+<meta name="description" content="Footstep sounds that match the ground: stone, grass, wood, sand, snow, gravel and cloth.">
+<link rel="icon" href="../assets/img/icon.png">
+<link rel="stylesheet" href="../assets/css/site.css?v=4">
+</head>
+<body class="home" data-root="../" data-page="projects/pumpkinsteps.html">
+
+<div class="home-body">
+<main class="page project" style="margin-top:40px">
+  <div class="crumbs"><a href="../about.html">About me</a> › PumpkinSteps</div>
+  <div class="project-head">
+    <span class="project-emoji">👣</span>
+    <div>
+      <span class="pill content">CONTENT MOD</span>
+      <h1>PumpkinSteps</h1>
+      <p class="lead">Footstep sounds that match the ground: stone, grass, wood, sand, snow, gravel and cloth.</p>
+    </div>
+  </div>
+  <div class="project-actions">
+    <div class="download"><a class="btn download-btn" data-release="surgamingoninsulin/PumpkinSteps" data-asset="zip" data-file="PumpkinSteps.zip" href="https://github.com/surgamingoninsulin/PumpkinSteps/releases/latest">⬇️ Download PumpkinSteps</a><small data-release-note>Downloads PumpkinSteps-&lt;version&gt;.zip, the newest version, from GitHub</small></div>
+    <a class="btn" href="https://github.com/surgamingoninsulin/PumpkinSteps" target="_blank" rel="noopener">🐙 View on GitHub</a>
+  </div>
+  <div class="facts"><div><span>Type</span><b>Content mod (no code)</b></div><div><span>PumpkinLoader</span><b>0.7.0 or newer</b></div><div><span>Pumpkin Days</span><b>1.0.6</b></div><div><span>License</span><b>GPL-3.0</b></div></div>
+<h2>What it does</h2>
+<p>Every step plays a sound that matches the ground under you. The sound is picked at random, and the same file never plays twice in a row. It is a content mod: no DLL, just a <code>content.json</code> and sound files that PumpkinLoader's footsteps system plays.</p>
+<h2>Install</h2>
+<ol class="steps">
+  <li><strong>The easy way</strong>Open <code>PumpkinLoader.exe</code>, go to <b>MANAGE MODS → GET MODS</b>, pick <b>PumpkinSteps</b> and install it.</li>
+  <li><strong>By hand</strong>Press <b>Download</b> above and unzip it into <code>&lt;game&gt;\PumpkinOnline\Binaries\Win64\PumpkinLoader\Mods\PumpkinSteps\</code>. The folder must hold <code>mod.json</code>, <code>content.json</code> and the <code>sounds</code> folder.</li>
+  <li><strong>Play</strong>Start the game with <b>LAUNCH GAME</b> (or Play in Steam). The loader's <b>CONSOLE</b> shows that the mod loaded.</li>
+</ol>
+<h2>How the sound is chosen</h2>
+<ol>
+  <li><b>Buildings:</b> inside a building its floor type is used. Rugs and carpets get the carpet sound, stairs the stair sound.</li>
+  <li><b>Outdoor stairs:</b> their own stair sound, or their material.</li>
+  <li><b>Surfaces:</b> keywords checked against the ground's name, top to bottom. The first match wins.</li>
+  <li><b>Default:</b> when nothing else matches.</li>
+</ol>
+<p>New grounds are written to <code>PumpkinLoader.log</code> once. Type <code>ground</code> in the PumpkinLoader console to see the ground you stand on.</p>
+<h2>Add your own sounds</h2>
+<ul>
+  <li>Each sound type is a folder in <code>sounds/</code> (<code>sounds/stone/</code>, <code>sounds/grass/</code> …) with <code>.ogg</code> files inside.</li>
+  <li>Add more <code>.ogg</code> files to a folder for more variety.</li>
+  <li>For a new type, make a new folder and use its name in <code>content.json</code>.</li>
+</ul>
+<p>This mod is a good start for your own content mod: <a href="../docs/content-mods.html">content mods explained →</a></p>
+</main>
+</div>
+
+<script src="../assets/js/api-data.js?v=4"></script>
+<script src="../assets/js/site.js?v=4"></script>
+</body>
+</html>

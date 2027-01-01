@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PumpkinCamera · PumpkinLoaderDev</title>
+<meta name="description" content="A first-person camera: press V and walk around your farm through your own eyes.">
+<link rel="icon" href="../assets/img/icon.png">
+<link rel="stylesheet" href="../assets/css/site.css?v=4">
+</head>
+<body class="home" data-root="../" data-page="projects/pumpkincamera.html">
+
+<div class="home-body">
+<main class="page project" style="margin-top:40px">
+  <div class="crumbs"><a href="../about.html">About me</a> › PumpkinCamera</div>
+  <div class="project-head">
+    <span class="project-emoji">🎥</span>
+    <div>
+      <span class="pill dll">DLL MOD</span>
+      <h1>PumpkinCamera</h1>
+      <p class="lead">A first-person camera: press V and walk around your farm through your own eyes.</p>
+    </div>
+  </div>
+  <div class="project-actions">
+    <div class="download"><a class="btn download-btn" data-release="surgamingoninsulin/PumpkinCamera" data-asset="zip" data-file="PumpkinCamera.zip" href="https://github.com/surgamingoninsulin/PumpkinCamera/releases/latest">⬇️ Download PumpkinCamera</a><small data-release-note>Downloads PumpkinCamera-&lt;version&gt;.zip, the newest version, from GitHub</small></div>
+    <a class="btn" href="https://github.com/surgamingoninsulin/PumpkinCamera" target="_blank" rel="noopener">🐙 View on GitHub</a>
+  </div>
+  <div class="facts"><div><span>Type</span><b>DLL mod</b></div><div><span>PumpkinLoader</span><b>0.7.0 or newer</b></div><div><span>Pumpkin Days</span><b>1.0.6</b></div><div><span>License</span><b>GPL-3.0</b></div></div>
+<h2>What it does</h2>
+<p>Press <b>V</b> to switch to first person. <b>W</b> / <b>S</b> walk, and the mouse turns the camera while you walk or hold the right mouse button. When you stand still the mouse cursor shows, so you can still click on things.</p>
+<h2>Install</h2>
+<ol class="steps">
+  <li><strong>The easy way</strong>Open <code>PumpkinLoader.exe</code>, go to <b>MANAGE MODS → GET MODS</b>, pick <b>PumpkinCamera</b> and install it.</li>
+  <li><strong>By hand</strong>Press <b>Download</b> above and unzip it into <code>&lt;game&gt;\PumpkinOnline\Binaries\Win64\PumpkinLoader\Mods\PumpkinCamera\</code>. The folder must hold <code>PumpkinCamera.dll</code>, <code>mod.json</code> and <code>camera.ini</code>.</li>
+  <li><strong>Play</strong>Start the game with <b>LAUNCH GAME</b> (or Play in Steam). The loader's <b>CONSOLE</b> shows that the mod loaded.</li>
+</ol>
+<h2>Controls</h2>
+<table><tr><th>Key</th><th>Action</th></tr><tr><td><b>V</b></td><td>First person on / off</td></tr><tr><td><b>W</b> / <b>S</b></td><td>Walk forward / back (the mouse turns the camera while walking)</td></tr><tr><td><b>Right mouse button</b></td><td>Hold to look around while standing still</td></tr><tr><td><b>Left Alt</b></td><td>Hold to show the mouse cursor in first person</td></tr><tr><td>A / D</td><td>Do nothing in first person (set <code>DisableTurnKeys=0</code> to turn with them)</td></tr></table>
+<p>Console commands: <code>fp</code> toggles first person, <code>fpinfo</code> logs camera positions to help tune the eye height.</p>
+<h2>Settings: camera.ini</h2>
+<table><tr><th>Setting</th><th>Default</th><th>What it does</th></tr><tr><td><code>MouseSensitivity</code></td><td>0.15</td><td>Degrees per pixel of mouse movement</td></tr><tr><td><code>InvertY</code></td><td>0</td><td>1 = invert vertical look</td></tr><tr><td><code>EyeHeight</code></td><td>0</td><td>0 = automatic; otherwise units above the body's centre</td></tr><tr><td><code>ForwardOffset</code></td><td>12</td><td>Moves the camera forward so you don't see inside the head</td></tr><tr><td><code>FieldOfView</code></td><td>90</td><td>Field of view in first person</td></tr><tr><td><code>LookWhileMoving</code></td><td>1</td><td>1 = the mouse turns the camera while W/S is held</td></tr><tr><td><code>DisableTurnKeys</code></td><td>1</td><td>1 = A/D are off in first person</td></tr></table>
+<h2>Build it yourself</h2>
+<p>You need CMake 3.20+, Visual Studio (MSVC x64) and a copy of <a href="https://github.com/surgamingoninsulin/PumpkinLoader">PumpkinLoader</a> for its headers.</p>
+<pre data-lang="bat">cmake -B build -A x64
+cmake --build build --config Release</pre>
+<p>On every push to <code>main</code>, GitHub Actions builds the mod and publishes a release with the zip.</p>
+</main>
+</div>
+
+<script src="../assets/js/api-data.js?v=4"></script>
+<script src="../assets/js/site.js?v=4"></script>
+</body>
+</html>

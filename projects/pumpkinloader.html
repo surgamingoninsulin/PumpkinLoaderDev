@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PumpkinLoader · PumpkinLoaderDev</title>
+<meta name="description" content="The mod loader for Pumpkin Days: install it with one click, then start the game with your mods, manage them, install new ones and watch the log.">
+<link rel="icon" href="../assets/img/icon.png">
+<link rel="stylesheet" href="../assets/css/site.css?v=4">
+</head>
+<body class="home" data-root="../" data-page="projects/pumpkinloader.html">
+
+<div class="home-body">
+<main class="page project" style="margin-top:40px">
+  <div class="crumbs"><a href="../about.html">About me</a> › PumpkinLoader</div>
+  <div class="project-head">
+    <span class="project-emoji">🎃</span>
+    <div>
+      <span class="pill since">MOD LOADER</span>
+      <h1>PumpkinLoader</h1>
+      <p class="lead">The mod loader for Pumpkin Days: install it with one click, then start the game with your mods, manage them, install new ones and watch the log.</p>
+    </div>
+  </div>
+  <div class="project-actions">
+    <div class="download"><a class="btn download-btn" data-release="surgamingoninsulin/PumpkinLoader" data-asset="exe" data-file="PumpkinLoader.exe" href="https://github.com/surgamingoninsulin/PumpkinLoader/releases/latest">⬇️ Download PumpkinLoader</a><small data-release-note>Downloads PumpkinLoader.exe, the newest version, from GitHub</small></div>
+    <a class="btn" href="https://github.com/surgamingoninsulin/PumpkinLoader" target="_blank" rel="noopener">🐙 View on GitHub</a>
+  </div>
+  <div class="facts"><div><span>Pumpkin Days</span><b>1.0.6 (Steam)</b></div><div><span>Mods in</span><b>C++ (DLL), Lua, content (JSON + files)</b></div><div><span>License</span><b>GPL-3.0</b></div></div>
+<h2>What it does</h2>
+<p>PumpkinLoader loads mods into Pumpkin Days (Pumpkin Online on Steam). Mods can be C++ DLLs, Lua scripts or plain content mods made of JSON and files: new textures, sounds and changed game data. The download is a single <code>PumpkinLoader.exe</code> that installs the loader, starts the game and manages your mods.</p>
+<h2>Install</h2>
+<ol class="steps">
+  <li><strong>Download</strong>Press <b>Download PumpkinLoader</b> above and save <code>PumpkinLoader.exe</code> anywhere.</li>
+  <li><strong>Install</strong>Close Pumpkin Days, run <code>PumpkinLoader.exe</code> and press <b>INSTALL</b>. It finds the game through Steam, installs the newest loader and sets Steam's launch option for you. Offline, or with <b>Shift</b> held, it installs the files inside the exe.</li>
+  <li><strong>Play</strong>Press <b>LAUNCH GAME</b>, or Play in Steam as usual: the game now starts with mods.</li>
+</ol>
+<h2>The window</h2>
+<figure class="shot"><img loading="lazy" width="960" height="640" src="../assets/img/loader-main.webp" alt="The PumpkinLoader main window"></figure>
+<table><tr><th>Button</th><th>What it does</th></tr><tr><td><b>LAUNCH GAME</b></td><td>Starts Steam if needed, then Pumpkin Days with your mods. Its console opens in the same window.</td></tr><tr><td><b>INSTALL / UPDATE</b></td><td>Installs the loader, or updates it when a newer version is on GitHub.</td></tr><tr><td><b>MANAGE MODS</b></td><td>Your mods: add one (a .zip or its mod.json), remove one (it goes to the Recycle Bin) or open its settings. <b>GET MODS</b> lists the mods on GitHub and installs them with one click.</td></tr><tr><td><b>CONSOLE</b></td><td>The game's log and console commands (type <code>help</code>) while the game runs.</td></tr><tr><td><b>UNINSTALL</b></td><td>Removes the loader and clears Steam's launch option.</td></tr><tr><td><b>CHANGE FOLDER</b></td><td>Pick the game folder yourself, if it was not found.</td></tr></table>
+<figure class="shot"><img loading="lazy" width="960" height="640" src="../assets/img/loader-mods.webp" alt="MANAGE MODS"></figure>
+<h2>Settings for every mod</h2>
+<p><b>Settings</b> on a mod opens its <code>.ini</code> and <code>.json</code> files as a form: checkboxes for on/off values, click-and-press buttons for hotkeys, fields for numbers and text. In JSON settings you can add and remove settings and list items. Comments in the file show as help text, and saving keeps the comments and layout.</p>
+<h2>Game data tables</h2>
+<p>Any mod can include a <code>GameData</code> folder laid out like the game's own mod profile. Each time the game starts, PumpkinLoader merges your own profile and the <code>GameData</code> of every enabled mod into one profile, row by row, so several mods can change crops, items and prices together. <a href="../docs/game-data.html">How it works →</a></p>
+<h2>Good to know</h2>
+<ul>
+  <li>Mods live in <code>&lt;game&gt;\PumpkinOnline\Binaries\Win64\PumpkinLoader\Mods\</code>, one folder per mod.</li>
+  <li>Add <code>-nomods</code> after <code>%command%</code> in Steam's launch options to start the plain game.</li>
+  <li>Only install mods you trust: a C++ mod runs as native code inside the game.</li>
+  <li>Want to make a mod? <a href="../docs/getting-started.html">Start with the guide →</a></li>
+</ul>
+<h2>Build it yourself</h2>
+<p>You need Windows, Visual Studio (MSVC x64), CMake and Ninja.</p>
+<pre data-lang="bat">build.bat     :: the loader, the Lua module and PumpkinLoader.exe, in build\
+package.bat   :: dist\PumpkinLoader-&lt;version&gt;.zip</pre>
+</main>
+</div>
+
+<script src="../assets/js/api-data.js?v=4"></script>
+<script src="../assets/js/site.js?v=4"></script>
+</body>
+</html>

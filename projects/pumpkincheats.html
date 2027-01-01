@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PumpkinCheats · PumpkinLoaderDev</title>
+<meta name="description" content="God mode, flying, noclip and fast walking, each on a hotkey.">
+<link rel="icon" href="../assets/img/icon.png">
+<link rel="stylesheet" href="../assets/css/site.css?v=4">
+</head>
+<body class="home" data-root="../" data-page="projects/pumpkincheats.html">
+
+<div class="home-body">
+<main class="page project" style="margin-top:40px">
+  <div class="crumbs"><a href="../about.html">About me</a> › PumpkinCheats</div>
+  <div class="project-head">
+    <span class="project-emoji">🪄</span>
+    <div>
+      <span class="pill dll">DLL MOD</span>
+      <h1>PumpkinCheats</h1>
+      <p class="lead">God mode, flying, noclip and fast walking, each on a hotkey.</p>
+    </div>
+  </div>
+  <div class="project-actions">
+    <div class="download"><a class="btn download-btn" data-release="surgamingoninsulin/PumpkinCheats" data-asset="zip" data-file="PumpkinCheats.zip" href="https://github.com/surgamingoninsulin/PumpkinCheats/releases/latest">⬇️ Download PumpkinCheats</a><small data-release-note>Downloads PumpkinCheats-&lt;version&gt;.zip, the newest version, from GitHub</small></div>
+    <a class="btn" href="https://github.com/surgamingoninsulin/PumpkinCheats" target="_blank" rel="noopener">🐙 View on GitHub</a>
+  </div>
+  <div class="facts"><div><span>Type</span><b>DLL mod</b></div><div><span>PumpkinLoader</span><b>0.7.0 or newer</b></div><div><span>Pumpkin Days</span><b>1.0.6</b></div><div><span>License</span><b>GPL-3.0</b></div></div>
+<h2>What it does</h2>
+<p>God mode (stamina never drops, no damage), flying, noclip and fast walking. Handy for exploring the world, testing your own mods, or just farming without running out of energy.</p>
+<h2>Install</h2>
+<ol class="steps">
+  <li><strong>The easy way</strong>Open <code>PumpkinLoader.exe</code>, go to <b>MANAGE MODS → GET MODS</b>, pick <b>PumpkinCheats</b> and install it.</li>
+  <li><strong>By hand</strong>Press <b>Download</b> above and unzip it into <code>&lt;game&gt;\PumpkinOnline\Binaries\Win64\PumpkinLoader\Mods\PumpkinCheats\</code>. The folder must hold <code>PumpkinCheats.dll</code>, <code>mod.json</code> and <code>cheats.ini</code>.</li>
+  <li><strong>Play</strong>Start the game with <b>LAUNCH GAME</b> (or Play in Steam). The loader's <b>CONSOLE</b> shows that the mod loaded.</li>
+</ol>
+<h2>Hotkeys</h2>
+<table><tr><th>Key</th><th>Cheat</th><th>Console command</th></tr><tr><td><b>F6</b></td><td>God mode: stamina stays full, no damage</td><td><code>god</code></td></tr><tr><td><b>F7</b></td><td>Fly (collision stays on)</td><td><code>fly</code></td></tr><tr><td><b>F8</b></td><td>Noclip: fly through walls and floors</td><td><code>noclip</code></td></tr><tr><td><b>F9</b></td><td>Fast walking on / off</td><td><code>speed</code> or <code>speed 3</code></td></tr><tr><td><b>Space</b></td><td>Go up while flying</td><td></td></tr><tr><td><b>Left Ctrl</b></td><td>Go down while flying</td><td></td></tr></table>
+<h2>Settings: cheats.ini</h2>
+<table><tr><th>Setting</th><th>Default</th><th>What it does</th></tr><tr><td><code>SpeedMultiplier</code></td><td>2.5</td><td>How much faster you walk with speed on</td></tr><tr><td><code>FlySpeed</code></td><td>1500</td><td>Speed while flying or noclipping</td></tr></table>
+<p>The hotkeys are in <code>[Keys]</code>: change them in PumpkinLoader (<b>MANAGE MODS → Settings</b>) with click-and-press buttons. Set a key to <code>0</code> to turn it off.</p>
+<h2>Build it yourself</h2>
+<p>You need CMake 3.20+, Visual Studio (MSVC x64) and a copy of <a href="https://github.com/surgamingoninsulin/PumpkinLoader">PumpkinLoader</a> for its headers.</p>
+<pre data-lang="bat">cmake -B build -A x64
+cmake --build build --config Release</pre>
+<p>On every push to <code>main</code>, GitHub Actions builds the mod and publishes a release with the zip.</p>
+</main>
+</div>
+
+<script src="../assets/js/api-data.js?v=4"></script>
+<script src="../assets/js/site.js?v=4"></script>
+</body>
+</html>

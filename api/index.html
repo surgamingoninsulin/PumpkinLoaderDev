@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>API reference · PumpkinLoaderDev</title>
+<link rel="icon" href="../assets/img/icon.png">
+<link rel="stylesheet" href="../assets/css/site.css?v=4">
+</head>
+<body data-root="../" data-page="api/index.html">
+<main class="page">
+  <div class="crumbs"><a href="../index.html">Home</a> › API reference</div>
+  <h1>API reference</h1>
+  <p class="lead">Every function PumpkinLoader gives your mod, explained in plain words, with the exact signature, what each parameter means, what comes back, and an example you can copy.</p>
+
+  <div class="grid">
+    <a class="card" href="c-api.html"><span class="pill c">C</span><h3>C API (PL_API)</h3><p>The stable functions every DLL mod gets through <code>PL_ModInit</code>.</p></a>
+    <a class="card" href="helpers.html"><span class="pill cpp">C++</span><h3>PLHelpers</h3><p>Header-only shortcuts: fields, named calls, the player, keys, .ini.</p></a>
+    <a class="card" href="lua.html"><span class="pill luai">Lua</span><h3>Lua API</h3><p>Globals, UObject and Params for script mods.</p></a>
+  </div>
+
+  <h2 id="how-to-read">How to read a card</h2>
+  <div class="api" style="border-left-color:var(--pumpkin)">
+    <header><h3>FunctionName</h3><span class="pill c">C</span><span class="pill since">since API v3</span></header>
+    <div class="sig"><pre data-lang="cpp">int (*FunctionName)(const char* name);</pre></div>
+    <div class="desc"><p>What it does, in one or two sentences.</p></div>
+    <div class="meta"><b>Parameters</b><dl><dt>name</dt><dd>what to pass</dd></dl><b>Returns</b><div>what you get back</div></div>
+  </div>
+  <ul>
+    <li><b>The coloured tag</b> says which API it belongs to: <span class="pill c">C</span> <span class="pill cpp">C++</span> <span class="pill luai">Lua</span>.</li>
+    <li><b>since API vN</b>: the function exists when <code>api-&gt;version</code> is at least N. PumpkinLoader 0.7 has <b>API v4</b>.</li>
+    <li>Click a name to get a link straight to that card. Each page has a filter box at the top.</li>
+  </ul>
+
+  <h2 id="which-one">Which one should I use?</h2>
+  <table>
+    <tr><th>You're writing…</th><th>Use</th></tr>
+    <tr><td>A Lua mod</td><td>The <a href="lua.html">Lua API</a>. It wraps the C API for you.</td></tr>
+    <tr><td>A C++ mod</td><td><a href="helpers.html">PLHelpers</a> for everyday jobs, and the <a href="c-api.html">C API</a> for hooks, ticks and commands. They work together.</td></tr>
+    <tr><td>A mod in another language</td><td>The <a href="c-api.html">C API</a>: it's a plain C ABI, stable across compilers.</td></tr>
+  </table>
+
+  <h2 id="threads">Threads, in one rule</h2>
+  <div class="warn"><p>Call the API only from the <b>game thread</b>: inside <code>PL_ModInit</code>, your hooks, your <code>OnTick</code> function and your console commands. That's where your code runs anyway, unless you start threads yourself.</p></div>
+
+  <h2 id="versions">API versions</h2>
+  <table>
+    <tr><th>Version</th><th>Added</th></tr>
+    <tr><td>v1</td><td>Log, objects, properties, calling functions, hooks, OnTick</td></tr>
+    <tr><td>v2</td><td><a href="c-api.html#ChatPrint"><code>ChatPrint</code></a></td></tr>
+    <tr><td>v3</td><td><a href="c-api.html#ReplaceTexture"><code>ReplaceTexture</code></a>, <a href="c-api.html#AddConsoleCommand"><code>AddConsoleCommand</code></a></td></tr>
+    <tr><td>v4</td><td><a href="c-api.html#LoadObject"><code>LoadObject</code></a></td></tr>
+  </table>
+</main>
+<script src="../assets/js/api-data.js?v=4"></script>
+<script src="../assets/js/site.js?v=4"></script>
+</body>
+</html>

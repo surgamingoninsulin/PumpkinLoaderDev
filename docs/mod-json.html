@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>mod.json · PumpkinLoaderDev</title>
+<link rel="icon" href="../assets/img/icon.png">
+<link rel="stylesheet" href="../assets/css/site.css?v=4">
+</head>
+<body data-root="../" data-page="docs/mod-json.html">
+<main class="page">
+  <div class="crumbs"><a href="../index.html">Home</a> › Start here</div>
+  <h1>mod.json</h1>
+  <p class="lead">The one file every mod needs. It tells PumpkinLoader who made the mod, which versions it works with, and what to load.</p>
+
+  <h2 id="example">A complete example</h2>
+<pre data-lang="json" data-file="mod.json">
+{
+  // Comments like this one are allowed.
+  "Name": "MyMod",
+  "Version": "1.2.0",
+  "LoaderVersion": "0.7.0",
+  "GameVersion": "1.0.6",
+  "Author": "YourName",
+  "Description": "One line about what the mod does.",
+  "Dll": "MyMod.dll",
+  "Lua": "main.lua",
+  "LoadOrder": 0,
+  "Enabled": true
+}
+</pre>
+
+  <h2 id="fields">Every field</h2>
+  <table>
+    <tr><th>Field</th><th>Needed</th><th>What it means</th></tr>
+    <tr><td><code>Name</code></td><td>yes</td><td>The name shown in the mod list and in front of your log lines.</td></tr>
+    <tr><td><code>Version</code></td><td>yes</td><td>Your mod's version, like <code>1.2.0</code>.</td></tr>
+    <tr><td><code>LoaderVersion</code></td><td><b>yes</b></td><td>The oldest PumpkinLoader your mod works with. Without it the mod shows up red in GET MODS.</td></tr>
+    <tr><td><code>GameVersion</code></td><td>recommended</td><td>The Pumpkin Days version you made it for (<code>1.0.6</code>).</td></tr>
+    <tr><td><code>Author</code>, <code>Description</code></td><td>recommended</td><td>Shown in MANAGE MODS and GET MODS.</td></tr>
+    <tr><td><code>Dll</code></td><td>C++ mods</td><td>The DLL file to load, e.g. <code>MyMod.dll</code>. See <a href="cpp-mods.html">C++ mods</a>.</td></tr>
+    <tr><td><code>Lua</code></td><td>Lua mods</td><td>The Lua file to run, e.g. <code>main.lua</code>. See <a href="lua-mods.html">Lua mods</a>.</td></tr>
+    <tr><td><code>LoadOrder</code></td><td>no</td><td>A whole number, default <code>0</code>. Lower loads first. See below.</td></tr>
+    <tr><td><code>Enabled</code></td><td>no</td><td><code>false</code> keeps the mod installed but doesn't load it. Default <code>true</code>.</td></tr>
+  </table>
+  <div class="note"><p>No <code>Dll</code> or <code>Lua</code>? Then PumpkinLoader looks for a <code>content.json</code> (a <a href="content-mods.html">content mod</a>) and a <code>GameData</code> folder (<a href="game-data.html">game data tables</a>). A mod can have all four.</p></div>
+
+  <h2 id="what-gets-loaded">What gets loaded, and when</h2>
+  <p>When the game starts, PumpkinLoader reads every folder in <code>Mods</code> and, for each enabled mod:</p>
+  <ol class="steps">
+    <li><strong>GameData</strong>Before the game even starts, PumpkinLoader.exe merges every mod's <code>GameData</code> tables into one profile.</li>
+    <li><strong>Dll</strong>Loads your DLL and calls <code>PL_ModInit</code>.</li>
+    <li><strong>Lua</strong>Runs your Lua file.</li>
+    <li><strong>content.json</strong>Applies the changes in it (textures, footsteps).</li>
+  </ol>
+  <p>The log shows exactly what happened:</p>
+<pre data-lang="text" data-file="PumpkinLoader.log">
+Loading mods (3 found):
+  PumpkinCamera 0.1.6 by SurGamingOnInsulin: C++ loaded
+  HelloFarm 1.0.0 by You: Lua loaded
+  PumkinSteps: content 1 of 1 changes registered
+</pre>
+
+  <h2 id="load-order">Load order</h2>
+  <p>Mods load from the lowest <code>LoadOrder</code> to the highest; mods with the same number load in alphabetical order. When two mods change the same thing, the one that loads <b>last wins</b>.</p>
+  <table>
+    <tr><th>LoadOrder</th><th>Use it for</th></tr>
+    <tr><td><code>-10</code></td><td>Libraries and base mods other mods build on</td></tr>
+    <tr><td><code>0</code></td><td>Almost every mod (the default)</td></tr>
+    <tr><td><code>10</code></td><td>Patches and tweaks that must override other mods</td></tr>
+  </table>
+
+  <h2 id="checks">Version checks</h2>
+  <p>In GET MODS a mod shows <b>green</b> when its <code>LoaderVersion</code> is not newer than the player's PumpkinLoader and its <code>GameVersion</code> matches the game. Otherwise it's red, with the reason shown.</p>
+  <figure class="shot"><img loading="lazy" width="960" height="640" src="../assets/img/loader-mods.webp" alt="MANAGE MODS with installed mods and their type badges"></figure>
+  <div class="warn"><p>A broken <code>mod.json</code> (a missing comma, a number written as text) is reported in the log and the mod is skipped. The game keeps running.</p></div>
+</main>
+<script src="../assets/js/api-data.js?v=4"></script>
+<script src="../assets/js/site.js?v=4"></script>
+</body>
+</html>

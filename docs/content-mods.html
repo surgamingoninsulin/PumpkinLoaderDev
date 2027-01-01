@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Content mods · PumpkinLoaderDev</title>
+<link rel="icon" href="../assets/img/icon.png">
+<link rel="stylesheet" href="../assets/css/site.css?v=4">
+</head>
+<body data-root="../" data-page="docs/content-mods.html">
+<main class="page">
+  <div class="crumbs"><a href="../index.html">Home</a> › Kinds of mods</div>
+  <h1>Content mods <span class="pill content">CONTENT</span></h1>
+  <p class="lead">Change what's already in the game (pictures, sounds) without writing any code. You list the changes in <code>content.json</code> and PumpkinLoader does the rest.</p>
+
+  <h2 id="layout">What's in the folder</h2>
+<div class="tree">Mods\MyTextures\
+├─ mod.json          <span class="c">← no "Dll" or "Lua" needed</span>
+├─ content.json      <span class="c">← the list of changes</span>
+└─ assets\
+   └─ potato.png</div>
+<pre data-lang="json" data-file="mod.json">
+{
+  "Name": "MyTextures",
+  "Version": "1.0.0",
+  "LoaderVersion": "0.7.0",
+  "GameVersion": "1.0.6",
+  "Author": "You",
+  "Description": "A shiny golden potato icon."
+}
+</pre>
+
+  <h2 id="content-json">content.json</h2>
+  <p>One list called <code>Changes</code>. Every entry has an <code>Action</code> and its own fields. They're applied from top to bottom. Comments are allowed.</p>
+<pre data-lang="json" data-file="content.json">
+{
+  "Changes": [
+    { "Action": "ReplaceTexture", "Target": "/Game/Textures/Icons/Crops/Potato.Potato", "FromFile": "assets/potato.png" },
+    { "Action": "ReplaceTexture", "Target": "/Game/Textures/Icons/Crops/Carrot.Carrot", "FromFile": "assets/carrot.png", "Enabled": false }
+  ]
+}
+</pre>
+  <table>
+    <tr><th>Field</th><th>In every change</th></tr>
+    <tr><td><code>Action</code></td><td>What to do: <code>ReplaceTexture</code> or <code>Footsteps</code>.</td></tr>
+    <tr><td><code>Enabled</code></td><td>Optional. <code>false</code> skips this one change.</td></tr>
+  </table>
+
+  <h2 id="replace-a-texture">Replace a texture</h2>
+  <p>Draws your PNG wherever the game draws that texture: icons, crops, furniture, clothes.</p>
+  <table>
+    <tr><th>Field</th><th>Meaning</th></tr>
+    <tr><td><code>Target</code></td><td>The texture's path, like <code>/Game/Textures/Icons/Crops/Potato.Potato</code>.</td></tr>
+    <tr><td><code>FromFile</code></td><td>Your PNG, relative to the mod folder. Any size: big PNGs give sharper results.</td></tr>
+  </table>
+  <h3 class="toc" id="find-the-path">How do I find the texture's path?</h3>
+  <ol class="steps">
+    <li><strong>Get to where the texture shows</strong>Start the game and open the screen with that picture (for an icon: your bag).</li>
+    <li><strong>Type <code>dump</code> in the CONSOLE</strong>It writes <code>ObjectDump.txt</code> next to the log with every loaded object.</li>
+    <li><strong>Search for <code>Texture2D</code></strong>Search the file for the name (e.g. <i>Potato</i>) and copy the path that ends in <code>Name.Name</code>.</li>
+  </ol>
+<pre data-lang="text" data-file="ObjectDump.txt">
+48213 | Texture2D | /Game/Textures/Icons/Crops/Potato.Potato
+</pre>
+  <div class="tip"><p>Keep the same shape as the original (square icons stay square) and use transparency in the PNG for icons.</p></div>
+
+  <h2 id="footsteps">Footstep sounds</h2>
+  <p>Every step, PumpkinLoader looks at the ground under the player and plays a random sound of the matching type (never the same file twice in a row). This is how <a href="https://github.com/surgamingoninsulin/PumpkinSteps" target="_blank" rel="noopener">PumpkinSteps</a> works.</p>
+<pre data-lang="json" data-file="content.json">
+{
+  "Changes": [
+    {
+      "Action": "Footsteps",
+      "Sounds": {                      // sound type -> folder of .wav files in your mod
+        "grass": "sounds/grass",
+        "stone": "sounds/stone",
+        "wood":  "sounds/wood",
+        "cloth": "sounds/cloth"
+      },
+      "Surfaces": {                    // words in the ground's name -> sound type (first match wins)
+        "stone": ["stone", "rock", "cobble", "brick"],
+        "wood":  ["wood", "plank", "deck"]
+      },
+      "Default": "grass",              // when nothing matches
+      "Buildings": {
+        "bar": { "Match": "Pumpkin_Bar", "Floor": "stone", "Carpet": true, "has_stairs": true, "stair": "wood" }
+      },
+      "CarpetWords": ["rug", "carpet"],
+      "CarpetSound": "cloth",
+      "StairWords": ["stair"],
+      "StairSound": ""                 // "" = use the stairs' material via Surfaces
+    }
+  ]
+}
+</pre>
+  <p>How the sound type is picked, in this order:</p>
+  <ol>
+    <li><b>Buildings</b>: inside a building whose name or model contains <code>Match</code>, its <code>Floor</code> type is used (rugs use <code>CarpetSound</code> when <code>Carpet</code> is true; stairs use <code>stair</code> when <code>has_stairs</code> is true).</li>
+    <li><b>Outdoor stairs</b>: <code>StairSound</code>, or by their material.</li>
+    <li><b>Surfaces</b>: keywords checked against the ground's names, top to bottom.</li>
+    <li><b>Default</b>.</li>
+  </ol>
+  <p>Other fields: <code>Volume</code>, <code>StepDistance</code> and <code>MuteGameFootsteps</code>. Type <code>ground</code> in the CONSOLE to see what's under you right now and which type it uses.</p>
+
+  <h2 id="limits">What content mods can't do</h2>
+  <div class="note"><p>Content mods only change what's already there. To add <b>new</b> behaviour (commands, hotkeys, new systems), make a <a href="lua-mods.html">Lua</a> or <a href="cpp-mods.html">C++</a> mod. To change numbers like crop growth or prices, use <a href="game-data.html">game data tables</a>.</p></div>
+</main>
+<script src="../assets/js/api-data.js?v=4"></script>
+<script src="../assets/js/site.js?v=4"></script>
+</body>
+</html>

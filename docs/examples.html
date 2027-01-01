@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Examples · PumpkinLoaderDev</title>
+<link rel="icon" href="../assets/img/icon.png">
+<link rel="stylesheet" href="../assets/css/site.css?v=4">
+</head>
+<body data-root="../" data-page="docs/examples.html">
+<main class="page">
+  <div class="crumbs"><a href="../index.html">Home</a> › Tools &amp; sharing</div>
+  <h1>Examples</h1>
+  <p class="lead">Four complete, commented mods in <a href="https://github.com/surgamingoninsulin/PumpkinModExamples" target="_blank" rel="noopener">PumpkinModExamples</a>. Copy one, rename it, and make it yours.</p>
+
+  <div class="grid">
+    <a class="card" href="#content"><span class="pill content">CONTENT</span><h3>1 · ExampleContent</h3><p>Replaces the potato icon with a PNG.</p></a>
+    <a class="card" href="#lua"><span class="pill lua">LUA</span><h3>2 · ExampleLua</h3><p>Chat commands, a console command and a timer, in small classes.</p></a>
+    <a class="card" href="#dll"><span class="pill dll">DLL</span><h3>3 · ExampleDll</h3><p>A hotkey and a command that show where you are.</p></a>
+    <a class="card" href="#both"><span class="pill dll">DLL</span> <span class="pill lua">LUA</span><h3>4 · ExampleBoth</h3><p>C++ and Lua together in one mod.</p></a>
+  </div>
+
+  <h2 id="content">1 · ExampleContent</h2>
+<pre data-lang="json" data-file="1-ContentMod/content.json">
+{
+  // Every entry in "Changes" is one change to the game. They are applied in this order.
+  "Changes": [
+    {
+      // Draw assets/potato.png wherever the game draws the potato icon.
+      "Action": "ReplaceTexture",
+      "Target": "/Game/Textures/Icons/Crops/Potato.Potato",  // texture path (console command: dump)
+      "FromFile": "assets/potato.png"                        // PNG inside this mod folder, any size
+    }
+  ]
+}
+</pre>
+
+  <h2 id="lua">2 · ExampleLua</h2>
+<pre data-lang="lua" data-file="2-LuaMod/main.lua">
+-- main.lua is the entry point: PumpkinLoader runs this file once when the game starts.
+-- It only creates objects and connects them. The real work is in the classes in lib\.
+local ChatCommands = require("lib.ChatCommands")
+local Timer = require("lib.Timer")
+
+-- 1) Chat commands: type /hello or /dice in the game chat (after loading a save).
+local chat = ChatCommands(ModName)
+
+chat:add("hello", function(args)
+  local who = args ~= "" and args or "farmer"
+  chat:say("Hello, " .. who .. "!")
+end)
+
+chat:add("dice", function()
+  chat:say("You rolled a " .. math.random(1, 6) .. ".")
+end)
+
+-- 2) A console command: type "hello" in the CONSOLE page of PumpkinLoader.exe.
+AddCommand("hello", "says hello in the log (ExampleLua)", function(args)
+  print("Hello from the console! You typed: " .. args)
+end)
+
+-- 3) A timer: writes to PumpkinLoader.log every minute.
+local minutes = 0
+Timer(60, function()
+  minutes = minutes + 1
+  print("You have played " .. minutes .. " minute(s) with " .. ModName)
+end)
+</pre>
+
+  <h2 id="dll">3 · ExampleDll</h2>
+<pre data-lang="cpp" data-file="3-DllMod/src/ExampleDll.cpp">
+// Press F5 (or type "where" in the console) to see where your character stands.
+#include "Config.hpp"
+#include "Mod.hpp"
+#include &lt;cstdio&gt;
+
+class ExampleDll final : public example::Mod {
+public:
+    ExampleDll() : Mod("ExampleDll") {}
+
+protected:
+    bool OnStart() override {
+        example::Config cfg(Dir() + "\\config.ini");
+        hotkey_ = cfg.Key("Keys", "ShowPosition", 0x74);        // 0x74 = F5
+        showInChat_ = cfg.Bool("Settings", "ShowInChat", true);
+        AddCommand("where", "shows where your character is (ExampleDll)", [this](const char*) { ShowPosition(); });
+        return true;
+    }
+
+    void OnTick(float) override {
+        if (pl::KeyPressed(hotkey_)) ShowPosition();
+    }
+
+private:
+    void ShowPosition() {
+        PL_Object* me = pl::LocalCharacter();                    // null in the main menu and while loading
+        if (!me) { Log("no character yet: load a save first"); return; }
+        pl::Call getLocation(pl::Fn("/Script/Engine.Actor:K2_GetActorLocation"));
+        if (!getLocation) return;
+        pl::Vec3 at = getLocation.Run(me).Get&lt;pl::Vec3&gt;("ReturnValue");
+        char line[128];
+        snprintf(line, sizeof line, "You are at X %.0f  Y %.0f  Z %.0f", at.x, at.y, at.z);
+        Log("%s", line);
+        if (showInChat_) Chat(line);
+    }
+
+    int hotkey_ = 0x74;
+    bool showInChat_ = true;
+};
+
+EXAMPLE_MOD(ExampleDll)
+</pre>
+<pre data-lang="ini" data-file="3-DllMod/config.ini">
+; ExampleDll settings. Read once when the game starts.
+[Keys]
+ShowPosition=0x74   ; F5 - shows where your character is
+
+[Settings]
+ShowInChat=1        ; 1 = also show it in the game chat; 0 = only in the log
+</pre>
+
+  <h2 id="both">4 · ExampleBoth</h2>
+  <p>One mod with a DLL <b>and</b> a Lua file: mod.json lists both, and PumpkinLoader loads the DLL first, then the Lua script. Use C++ for the heavy or fast parts and Lua for the quick-to-change parts.</p>
+<pre data-lang="json" data-file="4-BothMod/mod.json">
+{
+  "Name": "ExampleBoth",
+  "Version": "1.0.0",
+  "LoaderVersion": "0.7.0",
+  "Dll": "ExampleBoth.dll",
+  "Lua": "main.lua"
+}
+</pre>
+
+  <h2 id="build">Build all examples</h2>
+<pre data-lang="bat" data-file="Developer Command Prompt">
+git clone https://github.com/surgamingoninsulin/PumpkinLoader
+git clone https://github.com/surgamingoninsulin/PumpkinModExamples
+cd PumpkinModExamples
+cmake -S . -B build -A x64
+cmake --build build --config Release
+</pre>
+  <p>The finished mod folders appear in <code>build\mods\</code>. Copy them into <code>PumpkinLoader\Mods</code>.</p>
+</main>
+<script src="../assets/js/api-data.js?v=4"></script>
+<script src="../assets/js/site.js?v=4"></script>
+</body>
+</html>

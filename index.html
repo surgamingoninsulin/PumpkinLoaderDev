@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PumpkinLoaderDev · make mods for Pumpkin Days</title>
+<meta name="description" content="Guides, examples and the full API reference for making Pumpkin Days mods with PumpkinLoader.">
+<link rel="icon" href="assets/img/icon.png">
+<link rel="stylesheet" href="assets/css/site.css?v=4">
+</head>
+<body class="home" data-root="" data-page="index.html">
+
+<section class="hero">
+  <div>
+    <h1>Make mods for <b>Pumpkin Days</b></h1>
+    <p>Everything you need to build mods with PumpkinLoader: step-by-step guides, copy-paste examples and an API reference that explains every function in plain words.</p>
+    <div class="cta">
+      <a class="btn primary" href="docs/getting-started.html">🌱 Start your first mod</a>
+      <a class="btn" href="api/index.html">📖 API reference</a>
+    </div>
+  </div>
+  <div class="hero-shot">
+    <figure class="shot"><img width="960" height="640" fetchpriority="high" src="assets/img/loader-main.webp" alt="The PumpkinLoader window: LAUNCH GAME, REINSTALL, MANAGE MODS, CONSOLE"></figure>
+    <div class="download">
+      <a class="btn download-btn" data-release="surgamingoninsulin/PumpkinLoader" data-asset="exe" data-file="PumpkinLoader.exe" href="https://github.com/surgamingoninsulin/PumpkinLoader/releases/latest">⬇️ Download PumpkinLoader</a>
+      <small data-release-note>Downloads PumpkinLoader.exe, the newest version, from GitHub</small>
+    </div>
+  </div>
+</section>
+
+<div class="home-body">
+<main class="page">
+  <h2 style="border:0;margin-top:0;padding-top:0">Pick the kind of mod you want to make</h2>
+  <p class="lead">You don't need to be a programmer to start. Begin with a content mod, move on to Lua when you want new behaviour, and use C++ for the big stuff.</p>
+  <div class="kinds">
+    <div class="kind card">
+      <span class="pill content">CONTENT</span>
+      <h3><a href="docs/content-mods.html">🎨 Content mod</a></h3>
+      <p>No code at all. A <code>content.json</code> file lists what to change.</p>
+      <ul><li>Swap textures and icons for your own PNGs</li><li>Footstep sounds per surface</li><li>Change crops, prices, items with <a href="docs/game-data.html">game data tables</a></li></ul>
+    </div>
+    <div class="kind card">
+      <span class="pill lua">LUA</span>
+      <h3><a href="docs/lua-mods.html">📜 Lua mod</a></h3>
+      <p>Small scripts that react to the game. Edit, restart, done.</p>
+      <ul><li>Chat and console commands</li><li>Hook any game function</li><li>Timers, read and change values</li></ul>
+    </div>
+    <div class="kind card">
+      <span class="pill dll">DLL</span>
+      <h3><a href="docs/cpp-mods.html">⚙️ C++ mod</a></h3>
+      <p>Full power: a DLL with the PumpkinLoader API and handy helpers.</p>
+      <ul><li>Hotkeys, cameras, new systems</li><li>Draw your own UI</li><li>Fast code that runs every frame</li></ul>
+    </div>
+  </div>
+
+  <h2>Your first mod in three files</h2>
+  <p>Every mod is a folder in <code>PumpkinLoader\Mods</code>. This Lua mod greets you in the game chat:</p>
+  <div class="grid code-pair">
+    <div>
+<pre data-lang="json" data-file="Mods/HelloFarm/mod.json">
+{
+  "Name": "HelloFarm",
+  "Version": "1.0.0",
+  "LoaderVersion": "0.7.0",
+  "Author": "You",
+  "Description": "Says hello.",
+  "Lua": "main.lua"
+}
+</pre>
+    </div>
+    <div>
+<pre data-lang="lua" data-file="Mods/HelloFarm/main.lua">
+-- runs once when the game starts
+print(ModName .. " is loaded!")
+
+AddCommand("hello", "say hello", function(args)
+  ChatPrint("Hello, " .. (args ~= "" and args or "farmer") .. "!")
+end)
+</pre>
+    </div>
+  </div>
+  <p>Start the game with <b>LAUNCH GAME</b>, load a save, open the loader's <b>CONSOLE</b> and type <code>hello Sam</code>. <a href="docs/getting-started.html">The full walk-through →</a></p>
+
+  <h2>Find your way</h2>
+  <div class="grid">
+    <a class="card" href="docs/getting-started.html"><span class="emoji">🚀</span><h3>Getting started</h3><p>Install the loader, make and test a mod.</p></a>
+    <a class="card" href="docs/mod-json.html"><span class="emoji">🧾</span><h3>mod.json</h3><p>Every field explained, load order.</p></a>
+    <a class="card" href="docs/tools.html"><span class="emoji">🔎</span><h3>Console & dump</h3><p>Find the objects and functions to mod.</p></a>
+    <a class="card" href="docs/examples.html"><span class="emoji">📦</span><h3>Examples</h3><p>Four complete mods to copy.</p></a>
+    <a class="card" href="api/c-api.html"><span class="emoji">🧩</span><h3>C API</h3><p>Every PL_API function with examples.</p></a>
+    <a class="card" href="api/lua.html"><span class="emoji">🌙</span><h3>Lua API</h3><p>Globals, UObject, Params.</p></a>
+    <a class="card" href="docs/publishing.html"><span class="emoji">🌍</span><h3>Publishing</h3><p>Get your mod into GET MODS.</p></a>
+    <a class="card" href="docs/settings.html"><span class="emoji">🎛️</span><h3>Settings files</h3><p>A settings form for free.</p></a>
+  </div>
+</main>
+</div>
+
+<script src="assets/js/api-data.js?v=4"></script>
+<script src="assets/js/site.js?v=4"></script>
+</body>
+</html>

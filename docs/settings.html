@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Settings files · PumpkinLoaderDev</title>
+<link rel="icon" href="../assets/img/icon.png">
+<link rel="stylesheet" href="../assets/css/site.css?v=4">
+</head>
+<body data-root="../" data-page="docs/settings.html">
+<main class="page">
+  <div class="crumbs"><a href="../index.html">Home</a> › Tools &amp; sharing</div>
+  <h1>Settings files</h1>
+  <p class="lead">Put a <code>.ini</code> or <code>.json</code> file in your mod folder and players get a <b>Settings</b> button in MANAGE MODS, with a friendly form: no text editing.</p>
+
+  <h2 id="which-files">Which files count</h2>
+  <p>Every <code>.ini</code> and <code>.json</code> file at the top of your mod folder, except <code>mod.json</code> and <code>content.json</code>. Each file gets its own tab in the form. Mods without such files don't get a Settings button.</p>
+
+  <h2 id="ini">.ini files</h2>
+  <p>The form picks the right control for each value:</p>
+  <table>
+    <tr><th>Value in the file</th><th>Shows as</th></tr>
+    <tr><td><code>true</code>/<code>false</code>, <code>yes</code>/<code>no</code>, <code>on</code>/<code>off</code></td><td>a checkbox</td></tr>
+    <tr><td><code>0</code>/<code>1</code> when the comment says <code>1 =</code>, or the name starts with Enable, Show, Use, Allow, Is, Can, Toggle…</td><td>a checkbox</td></tr>
+    <tr><td>a hex code like <code>0x56</code></td><td>a hotkey button: click it, press a key</td></tr>
+    <tr><td>a number</td><td>a number field</td></tr>
+    <tr><td>anything else</td><td>a text field</td></tr>
+  </table>
+<pre data-lang="ini" data-file="config.ini">
+; Settings for MyMod. Comments become help text in the form.
+[Keys]
+ToggleCamera=0x56     ; V - first person on/off
+
+[Settings]
+; 1 = also show messages in the game chat
+ShowInChat=1
+EnableSounds=true
+FieldOfView=90
+</pre>
+  <div class="tip"><p>Write a comment above or behind each setting: it becomes the help text. For hotkeys, the part after <code>-</code> is shown, so the key name in the comment never goes stale.</p></div>
+
+  <h2 id="json">.json files</h2>
+  <p>JSON settings get the same controls, plus lists and groups. Every group and list ends with <b>+ Add setting</b> / <b>+ Add item</b> (pick text, number, on/off, list, group, or a copy of the entry above), and <b>✕</b> removes an entry. Comments are kept when the player saves.</p>
+<pre data-lang="json" data-file="settings.json">
+{
+  // Crops that grow twice as fast
+  "FastCrops": ["Potato", "Carrot"],
+  "Speed": 2.0,
+  "ShowMessages": true
+}
+</pre>
+
+  <h2 id="saving">Saving</h2>
+  <ul>
+    <li>The form keeps your file's comments, order and layout: only the values change.</li>
+    <li>While the game runs the form is read-only, since most mods read their settings at start-up.</li>
+  </ul>
+</main>
+<script src="../assets/js/api-data.js?v=4"></script>
+<script src="../assets/js/site.js?v=4"></script>
+</body>
+</html>

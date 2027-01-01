@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lua mods · PumpkinLoaderDev</title>
+<link rel="icon" href="../assets/img/icon.png">
+<link rel="stylesheet" href="../assets/css/site.css?v=4">
+</head>
+<body data-root="../" data-page="docs/lua-mods.html">
+<main class="page">
+  <div class="crumbs"><a href="../index.html">Home</a> › Kinds of mods</div>
+  <h1>Lua mods <span class="pill lua">LUA</span></h1>
+  <p class="lead">Lua is a small, friendly scripting language. A Lua mod can react to anything the game does, add commands, and read or change values: no compiler needed.</p>
+
+  <h2 id="setup">Set up</h2>
+  <p>Point <code>"Lua"</code> in your mod.json at your entry file. PumpkinLoader runs it once when the game starts (Lua 5.4).</p>
+<pre data-lang="json" data-file="mod.json">
+{
+  "Name": "MyLuaMod",
+  "Version": "1.0.0",
+  "LoaderVersion": "0.7.0",
+  "Author": "You",
+  "Lua": "main.lua"
+}
+</pre>
+
+  <h2 id="what-you-get">What your script gets</h2>
+  <table>
+    <tr><th>You want to…</th><th>Use</th></tr>
+    <tr><td>Write to the log / console</td><td><a href="../api/lua.html#print"><code>print</code></a></td></tr>
+    <tr><td>Say something in the game chat</td><td><a href="../api/lua.html#lua-ChatPrint"><code>ChatPrint</code></a></td></tr>
+    <tr><td>Add a console command</td><td><a href="../api/lua.html#AddCommand"><code>AddCommand</code></a></td></tr>
+    <tr><td>Run code every frame</td><td><a href="../api/lua.html#lua-OnTick"><code>OnTick</code></a></td></tr>
+    <tr><td>React to a game function</td><td><a href="../api/lua.html#lua-HookFunction"><code>HookFunction</code></a></td></tr>
+    <tr><td>Find objects</td><td><a href="../api/lua.html#lua-FindObject"><code>FindObject</code></a>, <a href="../api/lua.html#FindObjects"><code>FindObjects</code></a></td></tr>
+    <tr><td>Read / change a value</td><td><a href="../api/lua.html#obj-Get"><code>obj:Get</code></a>, <a href="../api/lua.html#obj-Set"><code>obj:Set</code></a></td></tr>
+    <tr><td>Call a game function</td><td><a href="../api/lua.html#obj-Call"><code>obj:Call</code></a></td></tr>
+    <tr><td>Swap a texture</td><td><a href="../api/lua.html#lua-ReplaceTexture"><code>ReplaceTexture</code></a></td></tr>
+  </table>
+
+  <h2 id="commands">Commands</h2>
+<pre data-lang="lua" data-file="main.lua">
+AddCommand("time", "prints how long you have played", function(args)
+  print("Played for " .. math.floor(os.clock() / 60) .. " minutes")
+end)
+</pre>
+
+  <h2 id="timers">Timers with OnTick</h2>
+  <p><code>OnTick</code> gives you the seconds since the last frame. Add them up for a timer:</p>
+<pre data-lang="lua" data-file="main.lua">
+local elapsed = 0
+OnTick(function(dt)
+  elapsed = elapsed + dt
+  if elapsed >= 300 then          -- every 5 minutes
+    elapsed = 0
+    ChatPrint("Time for a break, farmer!")
+  end
+end)
+</pre>
+
+  <h2 id="hooks">Hooks: react to the game</h2>
+  <p>A hook runs your function every time a game function runs. Find function paths with the <a href="tools.html#dump"><code>dump</code></a> command (lines with the class <code>Function</code>).</p>
+<pre data-lang="lua" data-file="main.lua">
+local CHAT = "/Game/BPChatSystem/Blueprints/Chat_System.Chat_System_C:Send Chat Message Server"
+
+HookFunction(CHAT, function(self, params)
+  -- runs BEFORE the game sends the message
+  print("a chat message is being sent")
+  return false            -- return true to stop the game from running it
+end, function(self, params)
+  -- optional: runs AFTER
+end)
+</pre>
+  <div class="tip"><p>The hook attaches as soon as the function's Blueprint is loaded, even if that's after your script ran. You can set it up at start-up.</p></div>
+
+  <h2 id="objects">Objects: read, change, call</h2>
+<pre data-lang="lua" data-file="main.lua">
+AddCommand("rested", "fills your stamina", function()
+  local me = FindObjects("Main_Character_BP_C", 1)[1]
+  if not me then print("load a save first") return end
+
+  print("stamina was " .. tostring(me:Get("Stamina")))
+  me:Set("Stamina", 100)
+
+  me:Call("SetActorHiddenInGame", { bNewHidden = false })   -- call with named parameters
+end)
+</pre>
+  <div class="note"><p>Field and function names come from the game. If a name is wrong, <code>Get</code> returns <code>nil</code>; check your spelling against <code>ObjectDump.txt</code>.</p><p>Lua reads numbers, booleans, text (<code>FString</code>/<code>FName</code>) and objects. Structs such as vectors come back as <code>nil</code>: use a <a href="cpp-mods.html">C++ mod</a> for those.</p></div>
+
+  <h2 id="split-your-code">Split your code</h2>
+  <p><code>require</code> looks in your mod folder, so <code>require("lib.Timer")</code> loads <code>lib\Timer.lua</code>. The <a href="examples.html">ExampleLua</a> mod shows a tidy way to organise a mod in small classes.</p>
+<div class="tree">Mods\MyLuaMod\
+├─ mod.json
+├─ main.lua            <span class="c">← only connects the pieces</span>
+└─ lib\
+   ├─ Class.lua
+   ├─ ChatCommands.lua
+   └─ Timer.lua</div>
+<pre data-lang="lua" data-file="lib/Timer.lua">
+-- Timer(seconds, fn): calls fn every `seconds` seconds.
+return function(seconds, fn)
+  local t = 0
+  OnTick(function(dt)
+    t = t + dt
+    if t >= seconds then t = t - seconds; fn() end
+  end)
+end
+</pre>
+
+  <h2 id="errors">When something goes wrong</h2>
+  <p>Lua errors never crash the game. They're written to the log with your mod's name, like <code>[MyLuaMod] Lua error in hook: main.lua:12: attempt to index a nil value</code>. Open the <b>CONSOLE</b> page to see them live.</p>
+</main>
+<script src="../assets/js/api-data.js?v=4"></script>
+<script src="../assets/js/site.js?v=4"></script>
+</body>
+</html>

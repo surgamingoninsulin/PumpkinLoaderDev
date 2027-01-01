@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PumpkinExpanded · PumpkinLoaderDev</title>
+<meta name="description" content="A greenhouse for your farm: order it from the mayor, build it, fill it with garden beds and soil, and grow crops in every season.">
+<link rel="icon" href="../assets/img/icon.png">
+<link rel="stylesheet" href="../assets/css/site.css?v=4">
+</head>
+<body class="home" data-root="../" data-page="projects/pumpkinexpanded.html">
+
+<div class="home-body">
+<main class="page project" style="margin-top:40px">
+  <div class="crumbs"><a href="../about.html">About me</a> › PumpkinExpanded</div>
+  <div class="project-head">
+    <span class="project-emoji">🌱</span>
+    <div>
+      <span class="pill dll">DLL MOD</span>
+      <h1>PumpkinExpanded</h1>
+      <p class="lead">A greenhouse for your farm: order it from the mayor, build it, fill it with garden beds and soil, and grow crops in every season.</p>
+    </div>
+  </div>
+  <div class="project-actions">
+    <div class="download"><a class="btn download-btn" data-release="surgamingoninsulin/PumpkinExpanded" data-asset="zip" data-file="PumpkinExpanded.zip" href="https://github.com/surgamingoninsulin/PumpkinExpanded/releases/latest">⬇️ Download PumpkinExpanded</a><small data-release-note>Downloads PumpkinExpanded-&lt;version&gt;.zip, the newest version, from GitHub</small></div>
+    <a class="btn" href="https://github.com/surgamingoninsulin/PumpkinExpanded" target="_blank" rel="noopener">🐙 View on GitHub</a>
+  </div>
+  <div class="facts"><div><span>Type</span><b>DLL mod</b></div><div><span>PumpkinLoader</span><b>0.7.8 or newer</b></div><div><span>Pumpkin Days</span><b>1.0.6</b></div><div><span>License</span><b>GPL-3.0</b></div></div>
+<h2>What it does</h2>
+<p>Order a greenhouse from the mayor, build it on your farm, put wooden garden beds inside it, fill each bed with soil and grow crops in it <b>all year round</b>. Everything uses the game's own systems: buying, your bag, the mail, planting, watering, growing and harvesting.</p>
+<h2>Install</h2>
+<ol class="steps">
+  <li><strong>The easy way</strong>Open <code>PumpkinLoader.exe</code>, go to <b>MANAGE MODS → GET MODS</b>, pick <b>PumpkinExpanded</b> and install it.</li>
+  <li><strong>By hand</strong>Press <b>Download</b> above and unzip it into <code>&lt;game&gt;\PumpkinOnline\Binaries\Win64\PumpkinLoader\Mods\PumpkinExpanded\</code>. The folder must hold <code>PumpkinExpanded.dll</code>, <code>mod.json</code>, <code>expanded.ini</code> and the <code>assets</code> folder.</li>
+  <li><strong>Play</strong>Start the game with <b>LAUNCH GAME</b> (or Play in Steam). The loader's <b>CONSOLE</b> shows that the mod loaded.</li>
+</ol>
+<h2>How to play</h2>
+<ol class="steps">
+  <li><strong>Soil and garden beds</strong>The farm shop in Pumpkinvale sells them next to its seeds: look for the soil sacks and stacked garden beds with the <b>NEW!</b> sign. Click one to buy it, like the game's own shop items.</li>
+  <li><strong>Order the greenhouse</strong>Talk to the mayor and pick <b>Order a greenhouse (2500 coins)</b>. The next morning his letter is in your mailbox with a <b>Greenhouse sign</b>. Open the letter to take it (with a full bag, the letter keeps it until you have room).</li>
+  <li><strong>Put up the sign</strong>Hold the sign on your farm and press <b>Shift + right mouse button</b>. A preview shows where the greenhouse will stand: <b>green</b> is a good spot, <b>red</b> means the spot is not empty. Nothing may stand inside: no weeds, rocks, logs, stumps, trees, bushes, furniture or farm plots, and it must stay 1 m from a fence, on flat ground, on your own farm. Turn it with <b>R</b> / <b>L</b>, then press again to put the sign up.</li>
+  <li><strong>Sleep one night</strong>The next morning the greenhouse stands where the sign was. (A sign on a red spot blocks sleeping until you move it.)</li>
+  <li><strong>Garden beds</strong>Hold a bed inside the greenhouse and press <b>Shift + right mouse button</b>: the same green / red preview. One greenhouse holds 6 beds.</li>
+  <li><strong>Soil</strong>Hold soil, look at an empty bed and press <b>Shift + right mouse button</b>. The bed fills and becomes two farm plots. Plant, water, fertilise and harvest as usual, in any season.</li>
+</ol>
+<table><tr><th>Key</th><th>What it does</th></tr><tr><td><b>Shift + right mouse button</b></td><td>Use the greenhouse sign, garden bed or soil in your hand</td></tr><tr><td><b>R</b> / <b>L</b></td><td>Turn the preview (greenhouse in 15° steps, bed in 90° steps)</td></tr><tr><td><b>Delete</b></td><td>Pick up the sign, bed or empty greenhouse you look at</td></tr><tr><td><b>Backspace</b></td><td>Close the preview</td></tr></table>
+<p>Everything is saved with your save game: load an older save and the greenhouse, beds and crops are back as they were then.</p>
+<h2>Settings</h2>
+<p><code>expanded.ini</code> has the keys, the prices and the rotation step. Change them in PumpkinLoader (<b>MANAGE MODS → Settings</b>).</p>
+<pre data-lang="ini">[Prices]
+Greenhouse=2500   ; paid to the mayor
+GardenBed=150     ; farm shop
+Soil=40           ; farm shop
+
+[Settings]
+RotateStep=15</pre>
+<h2>How it works</h2>
+<ul>
+  <li><b>Models:</b> smooth, textured models in the game's cartoon style, sized from the game's own assets, drawn at runtime. The glass uses the game's own glass material.</li>
+  <li><b>New items:</b> soil, garden bed and greenhouse sign are real game items, added to the game's item table when it starts (PumpkinLoader API 6).</li>
+  <li><b>Farming:</b> a filled bed holds two of the game's own farm plots. The mod clears their season list, so crops in a greenhouse grow in any season.</li>
+  <li><b>Shop and mayor:</b> the shop displays open the game's own buy window; the mayor gets a new dialogue option, and the sign arrives through the game's mail.</li>
+</ul>
+<p>Console commands: <code>pe list</code>, <code>pe info</code>, <code>pe mail</code>, <code>pe probe</code> (what is in the way of a greenhouse), <code>pe grid</code> (empty spots on your farm).</p>
+</main>
+</div>
+
+<script src="../assets/js/api-data.js?v=4"></script>
+<script src="../assets/js/site.js?v=4"></script>
+</body>
+</html>
