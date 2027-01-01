@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lua mods · PumpkinLoaderDev</title>
 <link rel="icon" href="../assets/img/icon.png">
-<link rel="stylesheet" href="../assets/css/site.css?v=4">
+<link rel="stylesheet" href="../assets/css/site.css?v=5">
 </head>
 <body data-root="../" data-page="docs/lua-mods.html">
 <main class="page">
@@ -45,6 +45,8 @@ AddCommand("time", "prints how long you have played", function(args)
   print("Played for " .. math.floor(os.clock() / 60) .. " minutes")
 end)
 </pre>
+
+  <p>Run it on the loader's <b>CONSOLE</b> page (<code>time</code>) or in the game chat (<code>/time</code>). Every command works in both places. <a href="tools.html#chat">Chat commands →</a></p>
 
   <h2 id="timers">Timers with OnTick</h2>
   <p><code>OnTick</code> gives you the seconds since the last frame. Add them up for a timer:</p>
@@ -111,7 +113,7 @@ end
   <h2 id="errors">When something goes wrong</h2>
   <p>Lua errors never crash the game. They're written to the log with your mod's name, like <code>[MyLuaMod] Lua error in hook: main.lua:12: attempt to index a nil value</code>. Open the <b>CONSOLE</b> page to see them live.</p>
 </main>
-<script src="../assets/js/api-data.js?v=4"></script>
-<script src="../assets/js/site.js?v=4"></script>
+<script src="../assets/js/api-data.js?v=5"></script>
+<script src="../assets/js/site.js?v=5"></script>
 </body>
 </html>

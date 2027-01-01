@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Console, log & dump · PumpkinLoaderDev</title>
+<title>Console, chat commands, log & dump · PumpkinLoaderDev</title>
 <link rel="icon" href="../assets/img/icon.png">
-<link rel="stylesheet" href="../assets/css/site.css?v=4">
+<link rel="stylesheet" href="../assets/css/site.css?v=5">
 </head>
 <body data-root="../" data-page="docs/tools.html">
 <main class="page">
@@ -14,7 +14,7 @@
   <p class="lead">Modding is mostly finding things: which object holds the value, which function runs when. These tools show you.</p>
 
   <h2 id="console">The CONSOLE page</h2>
-  <p>Press <b>CONSOLE</b> in PumpkinLoader.exe while the game runs. It shows the live log and takes commands. Up/Down brings back earlier commands.</p>
+  <p>Press <b>CONSOLE</b> in PumpkinLoader.exe while the game runs. It shows the live log and takes commands. Up/Down brings back earlier commands. The same commands also work <a href="#chat">in the game chat</a>.</p>
   <figure class="shot"><img loading="lazy" width="960" height="640" src="../assets/img/loader-console.webp" alt="The CONSOLE page of PumpkinLoader"></figure>
   <table>
     <tr><th>Command</th><th>What it does</th></tr>
@@ -25,8 +25,17 @@
   </table>
   <p>Your own commands: <a href="../api/lua.html#AddCommand"><code>AddCommand</code></a> in Lua, <a href="../api/c-api.html#AddConsoleCommand"><code>AddConsoleCommand</code></a> in C++.</p>
 
-  <h2 id="log">PumpkinLoader.log</h2>
-  <p>Everything goes here: which mods loaded, errors, and every <code>print</code> / <code>Log</code> from mods, each line with the mod's name in front. Open it with <b>Open Log</b> on the main page. It's next to the <code>Mods</code> folder.</p>
+  <h2 id="chat">Commands in the game chat</h2>
+  <p>You don't need the loader window for commands: every console command also works from the game's chat. Press <b>/</b> in the game: the chat opens with a <code>/</code> already typed. Type the command and press Enter, for example <code>/help</code>, <code>/mods</code> or <code>/give Potato 20</code>.</p>
+  <ul>
+    <li>A chat message that starts with <code>/</code> runs as a command and is <b>not</b> sent to the other players.</li>
+    <li>Commands that mods add work the same way: <code>/fp</code>, <code>/speed</code>, <code>/debug</code> …</li>
+    <li>An unknown command says so in the chat: <i>Unknown command /xyz. Type /help for the list.</i></li>
+    <li>The log shows it as <code>&gt; /give Potato 20 (from the chat)</code>.</li>
+  </ul>
+  <div class="tip"><p>On this site "type <code>hello</code> in the console" always means: on the loader's <b>CONSOLE</b> page, <b>or</b> as <code>/hello</code> in the game chat.</p></div>
+
+  <h2 id="log">PumpkinLoader.log</h2>  <p>Everything goes here: which mods loaded, errors, and every <code>print</code> / <code>Log</code> from mods, each line with the mod's name in front. Open it with <b>Open Log</b> on the main page. It's next to the <code>Mods</code> folder.</p>
 <pre data-lang="text" data-file="PumpkinLoader.log">
 Loading mods (2 found):
   HelloFarm 1.0.0 by You: Lua loaded
@@ -35,8 +44,16 @@ Loading mods (2 found):
 [MyCppMod] ready (API v4) in ...\PumpkinLoader\Mods\MyCppMod
 </pre>
 
-  <h2 id="dump">dump and ObjectDump.txt</h2>
-  <p><code>dump</code> writes one line per loaded object: its number, its class and its full path. The path is what <code>FindObject</code>, <code>HookFunction</code> and <code>ReplaceTexture</code> take.</p>
+  <h2 id="debug-log">PumpkinDebug.log</h2>
+  <p>Install the <a href="../projects/pumpkindebug.html">PumpkinDebug</a> mod for a fuller log: it writes <code>PumpkinLoader\PumpkinDebug.log</code> next to <code>PumpkinLoader.log</code>, with your setup and every installed mod, a copy of the loader log, slow frames, and two keys for hunting bugs:</p>
+  <table>
+    <tr><th>Key</th><th>Command</th><th>What it writes</th></tr>
+    <tr><td><b>F10</b></td><td><code>debug</code></td><td>A snapshot: player, speed, capsule, camera, what's under the crosshair, nearby actors, and every part of the character (shown or hidden, hidden bones).</td></tr>
+    <tr><td><b>F11</b></td><td><code>debug watch 5</code></td><td>For a few seconds, every frame: the camera and each mesh within 40 cm of it. For graphics glitches right in front of the camera.</td></tr>
+  </table>
+  <p>Your own C++ mod can write to it too: see <a href="../projects/pumpkindebug.html#for-modders">PumpkinDebug for modders</a>.</p>
+
+  <h2 id="dump">dump and ObjectDump.txt</h2>  <p><code>dump</code> writes one line per loaded object: its number, its class and its full path. The path is what <code>FindObject</code>, <code>HookFunction</code> and <code>ReplaceTexture</code> take.</p>
 <pre data-lang="text" data-file="ObjectDump.txt">
 1203 | BlueprintGeneratedClass | /Game/Blueprints/Farming/Farming_Plot.Farming_Plot_C
 1207 | Function | /Game/Blueprints/Farming/Farming_Plot.Farming_Plot_C:WaterCrop
@@ -66,7 +83,7 @@ TraceFunctions=
 </pre>
   <p><code>TraceFunctions</code> is the fastest way to learn which function runs when you do something: set it to a word like <code>Farm</code>, play, and read the log.</p>
 </main>
-<script src="../assets/js/api-data.js?v=4"></script>
-<script src="../assets/js/site.js?v=4"></script>
+<script src="../assets/js/api-data.js?v=5"></script>
+<script src="../assets/js/site.js?v=5"></script>
 </body>
 </html>

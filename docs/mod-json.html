@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>mod.json · PumpkinLoaderDev</title>
 <link rel="icon" href="../assets/img/icon.png">
-<link rel="stylesheet" href="../assets/css/site.css?v=4">
+<link rel="stylesheet" href="../assets/css/site.css?v=5">
 </head>
 <body data-root="../" data-page="docs/mod-json.html">
 <main class="page">
@@ -26,6 +26,7 @@
   "Dll": "MyMod.dll",
   "Lua": "main.lua",
   "LoadOrder": 0,
+  "Dependencies": ["PumpkinDebug", "someone/TheirMod"],
   "Enabled": true
 }
 </pre>
@@ -41,6 +42,7 @@
     <tr><td><code>Dll</code></td><td>C++ mods</td><td>The DLL file to load, e.g. <code>MyMod.dll</code>. See <a href="cpp-mods.html">C++ mods</a>.</td></tr>
     <tr><td><code>Lua</code></td><td>Lua mods</td><td>The Lua file to run, e.g. <code>main.lua</code>. See <a href="lua-mods.html">Lua mods</a>.</td></tr>
     <tr><td><code>LoadOrder</code></td><td>no</td><td>A whole number, default <code>0</code>. Lower loads first. See below.</td></tr>
+    <tr><td><code>Dependencies</code></td><td>no</td><td>Mods yours needs, e.g. <code>["PumpkinCamera"]</code>. Use the mod's name, or <code>owner/Repo</code> for a mod on someone else's GitHub. They load before yours. See <a href="#dependencies">Dependencies</a>. (PumpkinLoader 0.7.8+)</td></tr>
     <tr><td><code>Enabled</code></td><td>no</td><td><code>false</code> keeps the mod installed but doesn't load it. Default <code>true</code>.</td></tr>
   </table>
   <div class="note"><p>No <code>Dll</code> or <code>Lua</code>? Then PumpkinLoader looks for a <code>content.json</code> (a <a href="content-mods.html">content mod</a>) and a <code>GameData</code> folder (<a href="game-data.html">game data tables</a>). A mod can have all four.</p></div>
@@ -70,12 +72,26 @@ Loading mods (3 found):
     <tr><td><code>10</code></td><td>Patches and tweaks that must override other mods</td></tr>
   </table>
 
-  <h2 id="checks">Version checks</h2>
-  <p>In GET MODS a mod shows <b>green</b> when its <code>LoaderVersion</code> is not newer than the player's PumpkinLoader and its <code>GameVersion</code> matches the game. Otherwise it's red, with the reason shown.</p>
+  <h2 id="dependencies">Dependencies</h2>
+  <p>When your mod builds on another mod, list it in <code>Dependencies</code>. PumpkinLoader 0.7.8 and newer then:</p>
+  <ul>
+    <li><b>Install it for the player:</b> installing your mod from <b>GET MODS</b> also downloads every mod it needs, and the mods those need, and turns them all on.</li>
+    <li><b>Load it first:</b> a mod always loads after the mods it needs, whatever their <code>LoadOrder</code>.</li>
+    <li><b>Warn when it's missing:</b> a mod that was added by hand without the mods it needs is not loaded. The log says which mod is missing, and the mod's card turns purple.</li>
+  </ul>
+  <h3 class="toc" id="card-colours">Card colours in the loader</h3>
+  <table>
+    <tr><th>Colour</th><th>In GET MODS</th><th>In MANAGE MODS</th></tr>
+    <tr><td><b style="color:#3c8c24">Green</b></td><td>Works with your PumpkinLoader and game version</td><td>(normal rows)</td></tr>
+    <tr><td><b style="color:#b83828">Red</b></td><td>Not compatible: it needs a newer loader or another game version (the reason is shown)</td><td>-</td></tr>
+    <tr><td><b style="color:#8044c4">Purple</b></td><td>Installed, but a mod it needs is missing: press Update or Reinstall to get it</td><td>A mod it needs is missing, so it is not loaded (the badge names the mod)</td></tr>
+  </table>
+
+  <h2 id="checks">Version checks</h2>  <p>In GET MODS a mod shows <b>green</b> when its <code>LoaderVersion</code> is not newer than the player's PumpkinLoader and its <code>GameVersion</code> matches the game. Otherwise it's red, with the reason shown.</p>
   <figure class="shot"><img loading="lazy" width="960" height="640" src="../assets/img/loader-mods.webp" alt="MANAGE MODS with installed mods and their type badges"></figure>
   <div class="warn"><p>A broken <code>mod.json</code> (a missing comma, a number written as text) is reported in the log and the mod is skipped. The game keeps running.</p></div>
 </main>
-<script src="../assets/js/api-data.js?v=4"></script>
-<script src="../assets/js/site.js?v=4"></script>
+<script src="../assets/js/api-data.js?v=5"></script>
+<script src="../assets/js/site.js?v=5"></script>
 </body>
 </html>

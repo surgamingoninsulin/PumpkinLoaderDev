@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>C++ mods · PumpkinLoaderDev</title>
 <link rel="icon" href="../assets/img/icon.png">
-<link rel="stylesheet" href="../assets/css/site.css?v=4">
+<link rel="stylesheet" href="../assets/css/site.css?v=5">
 </head>
 <body data-root="../" data-page="docs/cpp-mods.html">
 <main class="page">
@@ -120,6 +120,7 @@ static void OnWhere(void*, const char* args) { /* ... */ }
 // in PL_ModInit (API v3+):
 if (api-&gt;version &gt;= 3) api-&gt;AddConsoleCommand(kMod, "where", "shows where you are", OnWhere, nullptr);
 </pre>
+  <p>Players run it on the loader's <b>CONSOLE</b> page (<code>where</code>) or in the game chat (<code>/where</code>). <a href="tools.html#chat">Chat commands →</a></p>
   <h3 class="toc" id="read-settings">Read settings</h3>
 <pre data-lang="ini" data-file="config.ini">
 [Keys]
@@ -143,7 +144,7 @@ float amount = pl::IniFloat(ini, "Settings", "Amount", 100.0f);
   </ul>
   <div class="warn"><p>A C++ mod runs as native code inside the game. Only install DLL mods from people you trust, and tell your players what your mod does.</p></div>
 </main>
-<script src="../assets/js/api-data.js?v=4"></script>
-<script src="../assets/js/site.js?v=4"></script>
+<script src="../assets/js/api-data.js?v=5"></script>
+<script src="../assets/js/site.js?v=5"></script>
 </body>
 </html>

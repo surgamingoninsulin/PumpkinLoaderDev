@@ -6,7 +6,7 @@
 <title>PumpkinCamera · PumpkinLoaderDev</title>
 <meta name="description" content="A first-person camera: press V and walk around your farm through your own eyes.">
 <link rel="icon" href="../assets/img/icon.png">
-<link rel="stylesheet" href="../assets/css/site.css?v=4">
+<link rel="stylesheet" href="../assets/css/site.css?v=5">
 </head>
 <body class="home" data-root="../" data-page="projects/pumpkincamera.html">
 
@@ -25,7 +25,7 @@
     <div class="download"><a class="btn download-btn" data-release="surgamingoninsulin/PumpkinCamera" data-asset="zip" data-file="PumpkinCamera.zip" href="https://github.com/surgamingoninsulin/PumpkinCamera/releases/latest">⬇️ Download PumpkinCamera</a><small data-release-note>Downloads PumpkinCamera-&lt;version&gt;.zip, the newest version, from GitHub</small></div>
     <a class="btn" href="https://github.com/surgamingoninsulin/PumpkinCamera" target="_blank" rel="noopener">🐙 View on GitHub</a>
   </div>
-  <div class="facts"><div><span>Type</span><b>DLL mod</b></div><div><span>PumpkinLoader</span><b>0.7.0 or newer</b></div><div><span>Pumpkin Days</span><b>1.0.6</b></div><div><span>License</span><b>GPL-3.0</b></div></div>
+  <div class="facts"><div><span>Type</span><b>DLL mod</b></div><div><span>PumpkinLoader</span><b>0.7.0 or newer</b></div><div><span>Pumpkin Days</span><b>1.0.6</b></div><div><span>Needs</span><b>PumpkinDebug</b></div><div><span>License</span><b>GPL-3.0</b></div></div>
 <h2>What it does</h2>
 <p>Press <b>V</b> to switch to first person. <b>W</b> / <b>S</b> walk, and the mouse turns the camera while you walk or hold the right mouse button. When you stand still the mouse cursor shows, so you can still click on things.</p>
 <h2>Install</h2>
@@ -36,9 +36,12 @@
 </ol>
 <h2>Controls</h2>
 <table><tr><th>Key</th><th>Action</th></tr><tr><td><b>V</b></td><td>First person on / off</td></tr><tr><td><b>W</b> / <b>S</b></td><td>Walk forward / back (the mouse turns the camera while walking)</td></tr><tr><td><b>Right mouse button</b></td><td>Hold to look around while standing still</td></tr><tr><td><b>Left Alt</b></td><td>Hold to show the mouse cursor in first person</td></tr><tr><td>A / D</td><td>Do nothing in first person (set <code>DisableTurnKeys=0</code> to turn with them)</td></tr></table>
-<p>Console commands: <code>fp</code> toggles first person, <code>fpinfo</code> logs camera positions to help tune the eye height.</p>
+<p>Commands, <a href="../docs/tools.html#chat">in the game chat</a> with a <code>/</code> in front (press <b>/</b> in the game), or on the loader's <b>CONSOLE</b> page: <code>fp</code> toggles first person, <code>fpinfo</code> logs camera positions to help tune the eye height.</p>
+<p>In first person your body and arms stay visible, so you see yourself use tools. Your head, face, beard, hair, hat, glasses and earrings are hidden, the mouse wheel does not zoom, and typing <b>v</b> in the chat does not switch the view.</p>
 <h2>Settings: camera.ini</h2>
-<table><tr><th>Setting</th><th>Default</th><th>What it does</th></tr><tr><td><code>MouseSensitivity</code></td><td>0.15</td><td>Degrees per pixel of mouse movement</td></tr><tr><td><code>InvertY</code></td><td>0</td><td>1 = invert vertical look</td></tr><tr><td><code>EyeHeight</code></td><td>0</td><td>0 = automatic; otherwise units above the body's centre</td></tr><tr><td><code>ForwardOffset</code></td><td>12</td><td>Moves the camera forward so you don't see inside the head</td></tr><tr><td><code>FieldOfView</code></td><td>90</td><td>Field of view in first person</td></tr><tr><td><code>LookWhileMoving</code></td><td>1</td><td>1 = the mouse turns the camera while W/S is held</td></tr><tr><td><code>DisableTurnKeys</code></td><td>1</td><td>1 = A/D are off in first person</td></tr></table>
+<table><tr><th>Setting</th><th>Default</th><th>What it does</th></tr><tr><td><code>MouseSensitivity</code></td><td>0.15</td><td>Degrees per pixel of mouse movement</td></tr><tr><td><code>InvertY</code></td><td>0</td><td>1 = invert vertical look</td></tr><tr><td><code>EyeHeight</code></td><td>0</td><td>0 = automatic (where your character's eyes are); otherwise units above the body's centre</td></tr><tr><td><code>ForwardOffset</code></td><td>12</td><td>Moves the camera forward so you don't see inside the head</td></tr><tr><td><code>FieldOfView</code></td><td>90</td><td>Field of view in first person</td></tr><tr><td><code>LookWhileMoving</code></td><td>1</td><td>1 = the mouse turns the camera while W/S is held</td></tr><tr><td><code>DisableTurnKeys</code></td><td>1</td><td>1 = A/D are off in first person</td></tr><tr><td><code>ShowBody</code></td><td>1</td><td>1 = you see your body and arms (only the head is hidden); 0 = hide the whole body</td></tr></table>
+<h2>Needs PumpkinDebug</h2>
+<p>PumpkinCamera needs <a href="pumpkindebug.html">PumpkinDebug</a>, the debug log every PumpkinLoader mod of mine uses. PumpkinLoader 0.7.8 and newer install it for you when you install PumpkinCamera from <b>GET MODS</b>. Added by hand without it, the mod's card turns <b>purple</b> and it does not load until PumpkinDebug is installed.</p>
 <h2>Build it yourself</h2>
 <p>You need CMake 3.20+, Visual Studio (MSVC x64) and a copy of <a href="https://github.com/surgamingoninsulin/PumpkinLoader">PumpkinLoader</a> for its headers.</p>
 <pre data-lang="bat">cmake -B build -A x64
@@ -47,7 +50,7 @@ cmake --build build --config Release</pre>
 </main>
 </div>
 
-<script src="../assets/js/api-data.js?v=4"></script>
-<script src="../assets/js/site.js?v=4"></script>
+<script src="../assets/js/api-data.js?v=5"></script>
+<script src="../assets/js/site.js?v=5"></script>
 </body>
 </html>

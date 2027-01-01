@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Getting started · PumpkinLoaderDev</title>
 <link rel="icon" href="../assets/img/icon.png">
-<link rel="stylesheet" href="../assets/css/site.css?v=4">
+<link rel="stylesheet" href="../assets/css/site.css?v=5">
 </head>
 <body data-root="../" data-page="docs/getting-started.html">
 <main class="page">
@@ -53,7 +53,7 @@
 -- PumpkinLoader runs this file once, when the game starts.
 print(ModName .. " is loaded!")          -- shows in PumpkinLoader.log and the CONSOLE
 
--- A console command: type "hello Sam" on the loader's CONSOLE page.
+-- A command: type "hello Sam" on the loader's CONSOLE page, or "/hello Sam" in the game chat.
 AddCommand("hello", "says hello in the game chat", function(args)
   local who = args ~= "" and args or "farmer"
   ChatPrint("Hello, " .. who .. "!")      -- needs a loaded save
@@ -65,6 +65,7 @@ end)
     <li><strong>Start the game</strong>Press <b>LAUNCH GAME</b> and load a save.</li>
     <li><strong>Open the console</strong>In PumpkinLoader press <b>CONSOLE</b>. You'll see <code>[HelloFarm] HelloFarm is loaded!</code>.</li>
     <li><strong>Run your command</strong>Type <code>hello Sam</code> and press Enter. "Hello, Sam!" appears in the game chat.</li>
+    <li><strong>Or from the game</strong>In the game press <b>/</b>, type <code>/hello Sam</code> and press Enter: the same command, no loader window needed. <a href="tools.html#chat">Chat commands →</a></li>
   </ol>
   <figure class="shot"><img loading="lazy" width="960" height="640" src="../assets/img/loader-console.webp" alt="The CONSOLE page"></figure>
   <div class="note"><p>Changed your Lua file? Restart the game: mods are loaded once at start-up.</p></div>
@@ -77,7 +78,7 @@ end)
     <a class="card" href="tools.html"><span class="emoji">🔎</span><h3>Find things to mod</h3><p>Use <code>dump</code> to see every object.</p></a>
   </div>
 </main>
-<script src="../assets/js/api-data.js?v=4"></script>
-<script src="../assets/js/site.js?v=4"></script>
+<script src="../assets/js/api-data.js?v=5"></script>
+<script src="../assets/js/site.js?v=5"></script>
 </body>
 </html>

@@ -6,7 +6,7 @@
 <title>PumpkinExpanded · PumpkinLoaderDev</title>
 <meta name="description" content="A greenhouse for your farm: order it from the mayor, build it, fill it with garden beds and soil, and grow crops in every season.">
 <link rel="icon" href="../assets/img/icon.png">
-<link rel="stylesheet" href="../assets/css/site.css?v=4">
+<link rel="stylesheet" href="../assets/css/site.css?v=5">
 </head>
 <body class="home" data-root="../" data-page="projects/pumpkinexpanded.html">
 
@@ -25,7 +25,7 @@
     <div class="download"><a class="btn download-btn" data-release="surgamingoninsulin/PumpkinExpanded" data-asset="zip" data-file="PumpkinExpanded.zip" href="https://github.com/surgamingoninsulin/PumpkinExpanded/releases/latest">⬇️ Download PumpkinExpanded</a><small data-release-note>Downloads PumpkinExpanded-&lt;version&gt;.zip, the newest version, from GitHub</small></div>
     <a class="btn" href="https://github.com/surgamingoninsulin/PumpkinExpanded" target="_blank" rel="noopener">🐙 View on GitHub</a>
   </div>
-  <div class="facts"><div><span>Type</span><b>DLL mod</b></div><div><span>PumpkinLoader</span><b>0.7.8 or newer</b></div><div><span>Pumpkin Days</span><b>1.0.6</b></div><div><span>License</span><b>GPL-3.0</b></div></div>
+  <div class="facts"><div><span>Type</span><b>DLL mod</b></div><div><span>PumpkinLoader</span><b>0.7.8 or newer</b></div><div><span>Pumpkin Days</span><b>1.0.6</b></div><div><span>Needs</span><b>PumpkinDebug</b></div><div><span>License</span><b>GPL-3.0</b></div></div>
 <h2>What it does</h2>
 <p>Order a greenhouse from the mayor, build it on your farm, put wooden garden beds inside it, fill each bed with soil and grow crops in it <b>all year round</b>. Everything uses the game's own systems: buying, your bag, the mail, planting, watering, growing and harvesting.</p>
 <h2>Install</h2>
@@ -37,7 +37,7 @@
 <h2>How to play</h2>
 <ol class="steps">
   <li><strong>Soil and garden beds</strong>The farm shop in Pumpkinvale sells them next to its seeds: look for the soil sacks and stacked garden beds with the <b>NEW!</b> sign. Click one to buy it, like the game's own shop items.</li>
-  <li><strong>Order the greenhouse</strong>Talk to the mayor and pick <b>Order a greenhouse (2500 coins)</b>. The next morning his letter is in your mailbox with a <b>Greenhouse sign</b>. Open the letter to take it (with a full bag, the letter keeps it until you have room).</li>
+  <li><strong>Order the greenhouse</strong>Talk to the mayor and pick <b>Farm buildings...</b>, then <b>Greenhouse (2500 coins)</b>. The next morning his letter is in your mailbox with a <b>Greenhouse sign</b>. Open the letter to take it (with a full bag, the letter keeps it until you have room).</li>
   <li><strong>Put up the sign</strong>Hold the sign on your farm and press <b>Shift + right mouse button</b>. A preview shows where the greenhouse will stand: <b>green</b> is a good spot, <b>red</b> means the spot is not empty. Nothing may stand inside: no weeds, rocks, logs, stumps, trees, bushes, furniture or farm plots, and it must stay 1 m from a fence, on flat ground, on your own farm. Turn it with <b>R</b> / <b>L</b>, then press again to put the sign up.</li>
   <li><strong>Sleep one night</strong>The next morning the greenhouse stands where the sign was. (A sign on a red spot blocks sleeping until you move it.)</li>
   <li><strong>Garden beds</strong>Hold a bed inside the greenhouse and press <b>Shift + right mouse button</b>: the same green / red preview. One greenhouse holds 6 beds.</li>
@@ -61,11 +61,13 @@ RotateStep=15</pre>
   <li><b>Farming:</b> a filled bed holds two of the game's own farm plots. The mod clears their season list, so crops in a greenhouse grow in any season.</li>
   <li><b>Shop and mayor:</b> the shop displays open the game's own buy window; the mayor gets a new dialogue option, and the sign arrives through the game's mail.</li>
 </ul>
-<p>Console commands: <code>pe list</code>, <code>pe info</code>, <code>pe mail</code>, <code>pe probe</code> (what is in the way of a greenhouse), <code>pe grid</code> (empty spots on your farm).</p>
+<p>Commands, <a href="../docs/tools.html#chat">in the game chat</a> with a <code>/</code> in front (press <b>/</b> in the game), or on the loader's <b>CONSOLE</b> page: <code>pe list</code>, <code>pe info</code>, <code>pe mail</code>, <code>pe probe</code> (what is in the way of a greenhouse), <code>pe grid</code> (empty spots on your farm).</p>
+<h2>Needs PumpkinDebug</h2>
+<p>PumpkinExpanded needs <a href="pumpkindebug.html">PumpkinDebug</a>, the debug log every PumpkinLoader mod of mine uses. PumpkinLoader 0.7.8 and newer install it for you when you install PumpkinExpanded from <b>GET MODS</b>. Added by hand without it, the mod's card turns <b>purple</b> and it does not load until PumpkinDebug is installed.</p>
 </main>
 </div>
 
-<script src="../assets/js/api-data.js?v=4"></script>
-<script src="../assets/js/site.js?v=4"></script>
+<script src="../assets/js/api-data.js?v=5"></script>
+<script src="../assets/js/site.js?v=5"></script>
 </body>
 </html>

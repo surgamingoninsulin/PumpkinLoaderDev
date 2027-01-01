@@ -6,7 +6,7 @@
 <title>PumpkinSteps · PumpkinLoaderDev</title>
 <meta name="description" content="Footstep sounds that match the ground: stone, grass, wood, sand, snow, gravel and cloth.">
 <link rel="icon" href="../assets/img/icon.png">
-<link rel="stylesheet" href="../assets/css/site.css?v=4">
+<link rel="stylesheet" href="../assets/css/site.css?v=5">
 </head>
 <body class="home" data-root="../" data-page="projects/pumpkinsteps.html">
 
@@ -25,7 +25,7 @@
     <div class="download"><a class="btn download-btn" data-release="surgamingoninsulin/PumpkinSteps" data-asset="zip" data-file="PumpkinSteps.zip" href="https://github.com/surgamingoninsulin/PumpkinSteps/releases/latest">⬇️ Download PumpkinSteps</a><small data-release-note>Downloads PumpkinSteps-&lt;version&gt;.zip, the newest version, from GitHub</small></div>
     <a class="btn" href="https://github.com/surgamingoninsulin/PumpkinSteps" target="_blank" rel="noopener">🐙 View on GitHub</a>
   </div>
-  <div class="facts"><div><span>Type</span><b>Content mod (no code)</b></div><div><span>PumpkinLoader</span><b>0.7.0 or newer</b></div><div><span>Pumpkin Days</span><b>1.0.6</b></div><div><span>License</span><b>GPL-3.0</b></div></div>
+  <div class="facts"><div><span>Type</span><b>Content mod (no code)</b></div><div><span>PumpkinLoader</span><b>0.7.0 or newer</b></div><div><span>Pumpkin Days</span><b>1.0.6</b></div><div><span>Needs</span><b>PumpkinDebug</b></div><div><span>License</span><b>GPL-3.0</b></div></div>
 <h2>What it does</h2>
 <p>Every step plays a sound that matches the ground under you. The sound is picked at random, and the same file never plays twice in a row. It is a content mod: no DLL, just a <code>content.json</code> and sound files that PumpkinLoader's footsteps system plays.</p>
 <h2>Install</h2>
@@ -41,7 +41,7 @@
   <li><b>Surfaces:</b> keywords checked against the ground's name, top to bottom. The first match wins.</li>
   <li><b>Default:</b> when nothing else matches.</li>
 </ol>
-<p>New grounds are written to <code>PumpkinLoader.log</code> once. Type <code>ground</code> in the PumpkinLoader console to see the ground you stand on.</p>
+<p>New grounds are written to <code>PumpkinLoader.log</code> once. Type <code>/ground</code> in the game chat (or <code>ground</code> on the loader's <b>CONSOLE</b> page) to see the ground you stand on.</p>
 <h2>Add your own sounds</h2>
 <ul>
   <li>Each sound type is a folder in <code>sounds/</code> (<code>sounds/stone/</code>, <code>sounds/grass/</code> …) with <code>.ogg</code> files inside.</li>
@@ -49,10 +49,12 @@
   <li>For a new type, make a new folder and use its name in <code>content.json</code>.</li>
 </ul>
 <p>This mod is a good start for your own content mod: <a href="../docs/content-mods.html">content mods explained →</a></p>
+<h2>Needs PumpkinDebug</h2>
+<p>PumpkinSteps needs <a href="pumpkindebug.html">PumpkinDebug</a>, the debug log every PumpkinLoader mod of mine uses. PumpkinLoader 0.7.8 and newer install it for you when you install PumpkinSteps from <b>GET MODS</b>. Added by hand without it, the mod's card turns <b>purple</b> and it does not load until PumpkinDebug is installed.</p>
 </main>
 </div>
 
-<script src="../assets/js/api-data.js?v=4"></script>
-<script src="../assets/js/site.js?v=4"></script>
+<script src="../assets/js/api-data.js?v=5"></script>
+<script src="../assets/js/site.js?v=5"></script>
 </body>
 </html>

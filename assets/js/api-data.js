@@ -176,7 +176,7 @@ api->OnTick(Tick, nullptr);` },
     desc: "<p>Draws a PNG instead of a game texture, whenever that texture is loaded. Any PNG size. The same as a <code>ReplaceTexture</code> change in <code>content.json</code>.</p>",
     params: [["texturePath", "e.g. <code>/Game/Textures/Icons/Crops/Potato.Potato</code>"], ["pngFile", "full path of the PNG (UTF-8)"]], returns: "<code>0</code>, or <code>-1</code> if the PNG can't be read." },
   { set: "c", group: "Content & console", name: "AddConsoleCommand", since: "API v3", sig: "int (*AddConsoleCommand)(const char* modName, const char* name, const char* help, PL_CommandFn fn, void* user);\ntypedef void (*PL_CommandFn)(void* user, const char* args);",
-    desc: "<p>Adds a command to the CONSOLE page of PumpkinLoader.exe. <code>args</code> is the text after the name. Runs on the game thread.</p>", returns: "<code>0</code>, or <code>-1</code> if the name is taken.",
+    desc: "<p>Adds a command that players run on the CONSOLE page of PumpkinLoader.exe (<code>gold 100</code>) or in the game chat with a slash (<code>/gold 100</code>). <code>args</code> is the text after the name. Runs on the game thread.</p>", returns: "<code>0</code>, or <code>-1</code> if the name is taken.",
     example: `static void OnGold(void*, const char* args) { g_api->Log("MyMod", args); }
 api->AddConsoleCommand("MyMod", "gold", "gold <amount> - gives you gold", OnGold, nullptr);` },
 
@@ -232,7 +232,7 @@ int key = pl::IniKey(ini, "Keys", "ShowPosition", VK_F5);`, exLang: "cpp" },
   { set: "lua", group: "Globals", name: "ModDir", sig: "ModDir  -- string", desc: "<p>Your mod folder. <code>require(\"lib.Timer\")</code> loads <code>lib\\Timer.lua</code> from it.</p>" },
   { set: "lua", group: "Globals", name: "print", sig: "print(...)", desc: "<p>Writes to <code>PumpkinLoader.log</code> and the CONSOLE page, with your mod name in front. Values are joined with tabs.</p>", example: `print("loaded", ModName, 42)` },
   { set: "lua", group: "Globals", name: "ChatPrint (Lua)", id: "lua-ChatPrint", sig: "ChatPrint(...)", desc: "<p>Shows a line in the game chat (values joined with spaces). Needs a loaded save.</p>", example: `ChatPrint("Good morning,", "farmer!")` },
-  { set: "lua", group: "Globals", name: "AddCommand", since: "API v3", sig: "AddCommand(name, help, function(args) ... end) -> boolean", desc: "<p>Adds a command to the loader's CONSOLE page.</p>",
+  { set: "lua", group: "Globals", name: "AddCommand", since: "API v3", sig: "AddCommand(name, help, function(args) ... end) -> boolean", desc: "<p>Adds a command that players run on the loader's CONSOLE page, or in the game chat with a slash in front (<code>/name args</code>).</p>",
     example: `AddCommand("hello", "says hello (MyMod)", function(args)
   print("Hello! You typed: " .. args)
 end)`, open: true },

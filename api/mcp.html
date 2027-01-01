@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MCP server · PumpkinLoaderDev</title>
+<meta name="description" content="pumpkinloader-mcp.mjs: the PumpkinLoader docs, API reference, ObjectDump.txt and your logs in Claude, VS Code, Cursor and other MCP apps.">
+<link rel="icon" href="../assets/img/icon.png">
+<link rel="stylesheet" href="../assets/css/site.css?v=5">
+</head>
+<body data-root="../" data-page="api/mcp.html">
+<main class="page">
+  <div class="crumbs"><a href="../index.html">Home</a> › <a href="index.html">API reference</a> › MCP server</div>
+  <h1>MCP server</h1>
+  <p class="lead">Let your AI assistant help you make mods: <code>pumpkinloader-mcp.mjs</code> gives Claude, VS Code, Cursor and other MCP apps this whole site and API reference, and lets them look into your Pumpkin Days install: the object dump, the logs and your mods.</p>
+
+  <div class="mcp-box">
+    <div>
+      <h3>pumpkinloader-mcp.mjs</h3>
+      <p>One file, no packages. It needs <a href="https://nodejs.org" target="_blank" rel="noopener">Node.js</a> 18 or newer. It only reads: it never changes a file, and it only goes online to fetch pages of this site.</p>
+    </div>
+    <a class="btn download-btn" href="../mcp/pumpkinloader-mcp.mjs" download>⬇️ Download pumpkinloader-mcp.mjs</a>
+  </div>
+
+  <h2 id="what">What your assistant can do with it</h2>
+  <table>
+    <tr><th>Tool</th><th>What it does</th></tr>
+    <tr><td><code>docs_search</code></td><td>Searches every guide on this site and every API entry (C API, PLHelpers, Lua).</td></tr>
+    <tr><td><code>docs_read</code></td><td>Reads one page as text, with its code examples. <code>docs_list</code> lists the pages.</td></tr>
+    <tr><td><code>api_lookup</code></td><td>The full card for one function: signature, parameters, return value, example. E.g. <code>HookFunction</code>, <code>pl::Call</code>, <code>AddCommand</code>.</td></tr>
+    <tr><td><code>dump_search</code></td><td>Searches your game's <code>ObjectDump.txt</code> for classes, functions, properties and assets. Run <code>dump</code> in the loader console (or <code>/dump</code> in the game chat) first. <a href="../docs/tools.html#dump">About the dump →</a></td></tr>
+    <tr><td><code>log_read</code></td><td>The end of <code>PumpkinLoader.log</code> or <code>PumpkinDebug.log</code>, optionally only the lines with some text (a mod name, <code>WARNING</code>).</td></tr>
+    <tr><td><code>mods_list</code></td><td>Your installed mods: version, on or off, what they load and which mods they need.</td></tr>
+    <tr><td><code>modjson_check</code></td><td>Checks a <code>mod.json</code> against the rules on the <a href="../docs/mod-json.html">mod.json</a> page and says what to fix.</td></tr>
+  </table>
+  <p>So you can ask things like <i>"Which function of Farming_Plot_C runs when I water a plot? Hook it in Lua and print the plot's name"</i>, and the assistant looks up the real names in your dump and the right API in the reference before it writes the code.</p>
+
+  <h2 id="setup">Set it up</h2>
+  <ol class="steps">
+    <li><strong>Download</strong>Press the button above and save <code>pumpkinloader-mcp.mjs</code> somewhere it can stay, e.g. <code>C:\Modding\pumpkinloader-mcp.mjs</code>.</li>
+    <li><strong>Install Node.js</strong>If <code>node --version</code> in a terminal doesn't show v18 or newer, install it from <a href="https://nodejs.org" target="_blank" rel="noopener">nodejs.org</a>.</li>
+    <li><strong>Add it to your app</strong>Pick yours below. Use the full path to the file.</li>
+    <li><strong>Try it</strong>Ask your assistant: <i>"Use the pumpkinloader tools: which mods do I have installed?"</i></li>
+  </ol>
+
+  <h3 class="toc" id="claude-code">Claude Code</h3>
+<pre data-lang="bat">claude mcp add pumpkinloader -- node C:\Modding\pumpkinloader-mcp.mjs</pre>
+
+  <h3 class="toc" id="claude-desktop">Claude Desktop</h3>
+  <p>Settings → Developer → Edit Config, then add it to <code>mcpServers</code> and restart Claude:</p>
+<pre data-lang="json" data-file="claude_desktop_config.json">{
+  "mcpServers": {
+    "pumpkinloader": {
+      "command": "node",
+      "args": ["C:\\Modding\\pumpkinloader-mcp.mjs"]
+    }
+  }
+}</pre>
+
+  <h3 class="toc" id="vscode">VS Code</h3>
+<pre data-lang="json" data-file=".vscode/mcp.json">{
+  "servers": {
+    "pumpkinloader": {
+      "type": "stdio",
+      "command": "node",
+      "args": ["C:\\Modding\\pumpkinloader-mcp.mjs"]
+    }
+  }
+}</pre>
+  <p>Other apps (Cursor, Windsurf …) take the same two things: the command <code>node</code> and the path to the file as its argument.</p>
+
+  <h2 id="where">Where it looks</h2>
+  <table>
+    <tr><th>What</th><th>Found</th><th>Set it yourself</th></tr>
+    <tr><td>The docs</td><td>This site, online. When the file sits in the <code>mcp</code> folder of a downloaded copy of the site, it reads that copy instead (works offline).</td><td><code>PUMPKINLOADER_DOCS</code> = a folder or a URL</td></tr>
+    <tr><td>The game</td><td>Through Steam: Pumpkin Days is app 618850, in whichever Steam library it is.</td><td><code>PUMPKIN_GAME_DIR</code> = the <code>Pumpkin Online</code> folder</td></tr>
+  </table>
+  <p>Set one in the app's config with an <code>"env"</code> block next to <code>"args"</code>:</p>
+<pre data-lang="json">"env": { "PUMPKIN_GAME_DIR": "D:\\SteamLibrary\\steamapps\\common\\Pumpkin Online" }</pre>
+
+  <h2 id="good-to-know">Good to know</h2>
+  <ul>
+    <li>It speaks MCP over stdio: the app starts it, and it stops with the app.</li>
+    <li>Nothing is sent anywhere by the server itself. What your assistant does with the answers is up to the app you use it in.</li>
+    <li>The log tools read <code>PumpkinLoader.log</code> and <a href="../projects/pumpkindebug.html">PumpkinDebug</a>'s <code>PumpkinDebug.log</code>, in <code>&lt;game&gt;\PumpkinOnline\Binaries\Win64\PumpkinLoader\</code>.</li>
+    <li>Licensed under the GNU GPL v3, like PumpkinLoader. The source is the file itself: open it in any editor.</li>
+  </ul>
+</main>
+<script src="../assets/js/api-data.js?v=5"></script>
+<script src="../assets/js/site.js?v=5"></script>
+</body>
+</html>

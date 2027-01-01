@@ -19,13 +19,14 @@
       { t: "C++ mods", u: "docs/cpp-mods.html", d: "DLL mods with the PumpkinLoader API and PLHelpers" },
     ] },
     { title: "Tools & sharing", items: [
-      { t: "Console, log & dump", u: "docs/tools.html", d: "Find objects and functions, read the log, test commands" },
+      { t: "Console, log & dump", u: "docs/tools.html", d: "Commands in the loader console or the game chat (/help), the log, PumpkinDebug.log, dump" },
       { t: "Settings files", u: "docs/settings.html", d: "config.ini / settings.json get a settings form in the loader" },
       { t: "Publishing", u: "docs/publishing.html", d: "GitHub topic, release zip and automatic releases" },
       { t: "Examples", u: "docs/examples.html", d: "Four complete example mods to copy" },
     ] },
     { title: "API reference", items: [
       { t: "Overview", u: "api/index.html", d: "Which API to use, threads, versions" },
+      { t: "MCP server", u: "api/mcp.html", d: "Download pumpkinloader-mcp.mjs: this reference, the dump and your logs in your AI assistant" },
       { t: "C API (PL_API)", u: "api/c-api.html", d: "The stable C functions every DLL mod gets" },
       { t: "PLHelpers (C++)", u: "api/helpers.html", d: "Header-only helpers: fields, calls, player, keys, ini" },
       { t: "Lua API", u: "api/lua.html", d: "Globals, UObject and Params for Lua mods" },

@@ -320,3 +320,10 @@ footer.site a { color: var(--cream-hi); }
  table { display: block; overflow-x: auto; }
  .results { width: calc(100vw - 24px); }
 }
+
+/* API overview / MCP page: the download box for pumpkinloader-mcp.mjs */
+.mcp-box { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px; margin: 22px 0 8px; padding: 18px 22px; border: 3px solid var(--green-dark); border-radius: 14px; background: #eef7e4; }
+.mcp-box > div { flex: 1 1 320px; min-width: 0; }
+.mcp-box h3 { margin: 0 0 6px; }
+.mcp-box p { margin: 0; }
+.mcp-box .download-btn { font-size: 18px; padding: 10px 20px; white-space: normal; max-width: 100%; text-align: center; }

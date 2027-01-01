@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Examples · PumpkinLoaderDev</title>
 <link rel="icon" href="../assets/img/icon.png">
-<link rel="stylesheet" href="../assets/css/site.css?v=4">
+<link rel="stylesheet" href="../assets/css/site.css?v=5">
 </head>
 <body data-root="../" data-page="docs/examples.html">
 <main class="page">
@@ -54,7 +54,7 @@ chat:add("dice", function()
   chat:say("You rolled a " .. math.random(1, 6) .. ".")
 end)
 
--- 2) A console command: type "hello" in the CONSOLE page of PumpkinLoader.exe.
+-- 2) A console command: type "hello" in the CONSOLE page of PumpkinLoader.exe, or "/hello" in the game chat.
 AddCommand("hello", "says hello in the log (ExampleLua)", function(args)
   print("Hello from the console! You typed: " .. args)
 end)
@@ -141,7 +141,7 @@ cmake --build build --config Release
 </pre>
   <p>The finished mod folders appear in <code>build\mods\</code>. Copy them into <code>PumpkinLoader\Mods</code>.</p>
 </main>
-<script src="../assets/js/api-data.js?v=4"></script>
-<script src="../assets/js/site.js?v=4"></script>
+<script src="../assets/js/api-data.js?v=5"></script>
+<script src="../assets/js/site.js?v=5"></script>
 </body>
 </html>

@@ -5,13 +5,21 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>API reference · PumpkinLoaderDev</title>
 <link rel="icon" href="../assets/img/icon.png">
-<link rel="stylesheet" href="../assets/css/site.css?v=4">
+<link rel="stylesheet" href="../assets/css/site.css?v=5">
 </head>
 <body data-root="../" data-page="api/index.html">
 <main class="page">
   <div class="crumbs"><a href="../index.html">Home</a> › API reference</div>
   <h1>API reference</h1>
   <p class="lead">Every function PumpkinLoader gives your mod, explained in plain words, with the exact signature, what each parameter means, what comes back, and an example you can copy.</p>
+
+  <div class="mcp-box">
+    <div>
+      <h3>🤖 Use this reference from your AI assistant</h3>
+      <p>The <b>PumpkinLoader MCP server</b> gives Claude, VS Code, Cursor and other MCP apps this whole reference, plus your game's <code>ObjectDump.txt</code>, logs and mods. One file, nothing to install but Node.js 18+. <a href="mcp.html">How to set it up →</a></p>
+    </div>
+    <a class="btn download-btn" href="../mcp/pumpkinloader-mcp.mjs" download>⬇️ Download pumpkinloader-mcp.mjs</a>
+  </div>
 
   <div class="grid">
     <a class="card" href="c-api.html"><span class="pill c">C</span><h3>C API (PL_API)</h3><p>The stable functions every DLL mod gets through <code>PL_ModInit</code>.</p></a>
@@ -28,7 +36,7 @@
   </div>
   <ul>
     <li><b>The coloured tag</b> says which API it belongs to: <span class="pill c">C</span> <span class="pill cpp">C++</span> <span class="pill luai">Lua</span>.</li>
-    <li><b>since API vN</b>: the function exists when <code>api-&gt;version</code> is at least N. PumpkinLoader 0.7 has <b>API v4</b>.</li>
+    <li><b>since API vN</b>: the function exists when <code>api-&gt;version</code> is at least N. PumpkinLoader 0.7.7 and newer have <b>API v6</b>.</li>
     <li>Click a name to get a link straight to that card. Each page has a filter box at the top.</li>
   </ul>
 
@@ -50,9 +58,11 @@
     <tr><td>v2</td><td><a href="c-api.html#ChatPrint"><code>ChatPrint</code></a></td></tr>
     <tr><td>v3</td><td><a href="c-api.html#ReplaceTexture"><code>ReplaceTexture</code></a>, <a href="c-api.html#AddConsoleCommand"><code>AddConsoleCommand</code></a></td></tr>
     <tr><td>v4</td><td><a href="c-api.html#LoadObject"><code>LoadObject</code></a></td></tr>
+    <tr><td>v5</td><td><a href="c-api.html#ConstructObject"><code>ConstructObject</code></a>, <a href="c-api.html#RegisterComponent"><code>RegisterComponent</code></a></td></tr>
+    <tr><td>v6</td><td><a href="c-api.html#AddDataTableRow"><code>AddDataTableRow</code></a>, <a href="c-api.html#WriteFString"><code>WriteFString</code></a>, <a href="c-api.html#ArrayAdd"><code>ArrayAdd</code></a>, <a href="c-api.html#GetHookParam"><code>GetHookParam</code></a></td></tr>
   </table>
 </main>
-<script src="../assets/js/api-data.js?v=4"></script>
-<script src="../assets/js/site.js?v=4"></script>
+<script src="../assets/js/api-data.js?v=5"></script>
+<script src="../assets/js/site.js?v=5"></script>
 </body>
 </html>

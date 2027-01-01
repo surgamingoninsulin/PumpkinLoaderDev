@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Content mods · PumpkinLoaderDev</title>
 <link rel="icon" href="../assets/img/icon.png">
-<link rel="stylesheet" href="../assets/css/site.css?v=4">
+<link rel="stylesheet" href="../assets/css/site.css?v=5">
 </head>
 <body data-root="../" data-page="docs/content-mods.html">
 <main class="page">
@@ -56,7 +56,7 @@
   <h3 class="toc" id="find-the-path">How do I find the texture's path?</h3>
   <ol class="steps">
     <li><strong>Get to where the texture shows</strong>Start the game and open the screen with that picture (for an icon: your bag).</li>
-    <li><strong>Type <code>dump</code> in the CONSOLE</strong>It writes <code>ObjectDump.txt</code> next to the log with every loaded object.</li>
+    <li><strong>Type <code>dump</code> in the CONSOLE</strong>(or <code>/dump</code> in the game chat). It writes <code>ObjectDump.txt</code> next to the log with every loaded object.</li>
     <li><strong>Search for <code>Texture2D</code></strong>Search the file for the name (e.g. <i>Potato</i>) and copy the path that ends in <code>Name.Name</code>.</li>
   </ol>
 <pre data-lang="text" data-file="ObjectDump.txt">
@@ -100,12 +100,12 @@
     <li><b>Surfaces</b>: keywords checked against the ground's names, top to bottom.</li>
     <li><b>Default</b>.</li>
   </ol>
-  <p>Other fields: <code>Volume</code>, <code>StepDistance</code> and <code>MuteGameFootsteps</code>. Type <code>ground</code> in the CONSOLE to see what's under you right now and which type it uses.</p>
+  <p>Other fields: <code>Volume</code>, <code>StepDistance</code> and <code>MuteGameFootsteps</code>. Type <code>ground</code> in the CONSOLE (or <code>/ground</code> in the game chat) to see what's under you right now and which type it uses.</p>
 
   <h2 id="limits">What content mods can't do</h2>
   <div class="note"><p>Content mods only change what's already there. To add <b>new</b> behaviour (commands, hotkeys, new systems), make a <a href="lua-mods.html">Lua</a> or <a href="cpp-mods.html">C++</a> mod. To change numbers like crop growth or prices, use <a href="game-data.html">game data tables</a>.</p></div>
 </main>
-<script src="../assets/js/api-data.js?v=4"></script>
-<script src="../assets/js/site.js?v=4"></script>
+<script src="../assets/js/api-data.js?v=5"></script>
+<script src="../assets/js/site.js?v=5"></script>
 </body>
 </html>

@@ -6,7 +6,7 @@
 <title>PumpkinSkills · PumpkinLoaderDev</title>
 <meta name="description" content="A skill tree: earn XP by selling, harvesting and planting, and spend skill points to unlock crops and recipes.">
 <link rel="icon" href="../assets/img/icon.png">
-<link rel="stylesheet" href="../assets/css/site.css?v=4">
+<link rel="stylesheet" href="../assets/css/site.css?v=5">
 </head>
 <body class="home" data-root="../" data-page="projects/pumpkinskills.html">
 
@@ -25,7 +25,7 @@
     <div class="download"><a class="btn download-btn" data-release="surgamingoninsulin/PumpkinSkills" data-asset="zip" data-file="PumpkinSkills.zip" href="https://github.com/surgamingoninsulin/PumpkinSkills/releases/latest">⬇️ Download PumpkinSkills</a><small data-release-note>Downloads PumpkinSkills-&lt;version&gt;.zip, the newest version, from GitHub</small></div>
     <a class="btn" href="https://github.com/surgamingoninsulin/PumpkinSkills" target="_blank" rel="noopener">🐙 View on GitHub</a>
   </div>
-  <div class="facts"><div><span>Type</span><b>DLL mod</b></div><div><span>PumpkinLoader</span><b>0.7.2 or newer</b></div><div><span>Pumpkin Days</span><b>1.0.6</b></div><div><span>License</span><b>GPL-3.0</b></div></div>
+  <div class="facts"><div><span>Type</span><b>DLL mod</b></div><div><span>PumpkinLoader</span><b>0.7.2 or newer</b></div><div><span>Pumpkin Days</span><b>1.0.6</b></div><div><span>Needs</span><b>PumpkinDebug</b></div><div><span>License</span><b>GPL-3.0</b></div></div>
 <h2>What it does</h2>
 <p>You earn XP by selling, harvesting and planting. Each full XP bar gives a skill point, and you spend skill points in the skill tree to unlock crops and recipes. Locked items can't be bought, planted or crafted, but you can always sell them. It turns the start of the game into a real progression: pick your first crops, then grow into the rest.</p>
 <h2>Install</h2>
@@ -42,12 +42,15 @@
   <li>An item an NPC gives you as a gift unlocks for free.</li>
   <li>XP: 1 per 10 coins earned by selling, 2 per crop harvested, 1 per planting. The first point needs 100 XP, each next one 10% more.</li>
 </ul>
-<table><tr><th>Console command</th><th>What it does</th></tr><tr><td><code>skills</code></td><td>List all skills (<code>*</code> = unlocked)</td></tr><tr><td><code>unlock &lt;skill&gt;</code></td><td>Unlock a skill with a skill point</td></tr><tr><td><code>skillxp &lt;n&gt;</code></td><td>Add XP (for testing)</td></tr><tr><td><code>skilldump</code></td><td>Write <code>items.txt</code> and <code>tree.txt</code> into the mod folder</td></tr></table>
+<p>Commands, <a href="../docs/tools.html#chat">in the game chat</a> with a <code>/</code> in front (press <b>/</b> in the game), or on the loader's <b>CONSOLE</b> page:</p>
+<table><tr><th>Command</th><th>What it does</th></tr><tr><td><code>skills</code></td><td>List all skills (<code>*</code> = unlocked)</td></tr><tr><td><code>unlock &lt;skill&gt;</code></td><td>Unlock a skill with a skill point</td></tr><tr><td><code>skillxp &lt;n&gt;</code></td><td>Add XP (for testing)</td></tr><tr><td><code>skilldump</code></td><td>Write <code>items.txt</code> and <code>tree.txt</code> into the mod folder</td></tr></table>
 <h2>Settings</h2>
 <ul>
   <li><b><code>skills.ini</code>:</b> the menu key (default F2), the text size, the XP bar size and position, and the game textures the menu uses.</li>
   <li><b><code>skills.json</code>:</b> the tree itself: XP rates, points, growth, start points, free items and your own skills. Every seed no skill covers gets a skill of its own, sorted into the tabs Vegetables, Fruit Trees, Flowers, Herbs and Hybrids.</li>
 </ul>
+<h2>Needs PumpkinDebug</h2>
+<p>PumpkinSkills needs <a href="pumpkindebug.html">PumpkinDebug</a>, the debug log every PumpkinLoader mod of mine uses. PumpkinLoader 0.7.8 and newer install it for you when you install PumpkinSkills from <b>GET MODS</b>. Added by hand without it, the mod's card turns <b>purple</b> and it does not load until PumpkinDebug is installed.</p>
 <h2>Build it yourself</h2>
 <p>You need CMake 3.20+, Visual Studio (MSVC x64) and a copy of <a href="https://github.com/surgamingoninsulin/PumpkinLoader">PumpkinLoader</a> for its headers.</p>
 <pre data-lang="bat">cmake -B build -A x64
@@ -56,7 +59,7 @@ cmake --build build --config Release</pre>
 </main>
 </div>
 
-<script src="../assets/js/api-data.js?v=4"></script>
-<script src="../assets/js/site.js?v=4"></script>
+<script src="../assets/js/api-data.js?v=5"></script>
+<script src="../assets/js/site.js?v=5"></script>
 </body>
 </html>

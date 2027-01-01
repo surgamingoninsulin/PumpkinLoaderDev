@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PumpkinDebug · PumpkinLoaderDev</title>
+<meta name="description" content="A debug log for Pumpkin Days mods: your setup, the loader log, slow frames, snapshots and a camera watch, all in PumpkinDebug.log.">
+<link rel="icon" href="../assets/img/icon.png">
+<link rel="stylesheet" href="../assets/css/site.css?v=5">
+</head>
+<body class="home" data-root="../" data-page="projects/pumpkindebug.html">
+
+<div class="home-body">
+<main class="page project" style="margin-top:40px">
+  <div class="crumbs"><a href="../about.html">About me</a> › PumpkinDebug</div>
+  <div class="project-head">
+    <span class="project-emoji">🐞</span>
+    <div>
+      <span class="pill since">DEBUG TOOL</span>
+      <h1>PumpkinDebug</h1>
+      <p class="lead">A debug log for Pumpkin Days mods: your setup, the loader log, slow frames, snapshots and a camera watch, all in PumpkinDebug.log.</p>
+    </div>
+  </div>
+  <div class="project-actions">
+    <div class="download"><a class="btn download-btn" data-release="surgamingoninsulin/PumpkinDebug" data-asset="zip" data-file="PumpkinDebug.zip" href="https://github.com/surgamingoninsulin/PumpkinDebug/releases/latest">⬇️ Download PumpkinDebug</a><small data-release-note>Downloads PumpkinDebug-&lt;version&gt;.zip, the newest version, from GitHub</small></div>
+    <a class="btn" href="https://github.com/surgamingoninsulin/PumpkinDebug" target="_blank" rel="noopener">🐙 View on GitHub</a>
+  </div>
+  <div class="facts"><div><span>Type</span><b>DLL mod</b></div><div><span>PumpkinLoader</span><b>0.7.0 or newer</b></div><div><span>Pumpkin Days</span><b>1.0.6</b></div><div><span>Needed by</span><b>all my mods</b></div><div><span>License</span><b>GPL-3.0</b></div></div>
+<h2>What it does</h2>
+<p>PumpkinDebug writes <code>PumpkinLoader\PumpkinDebug.log</code>, right next to <code>PumpkinLoader.log</code>. When something goes wrong in a mod, this one file holds what is needed to find out why. Every game start begins a fresh log; the one before is kept as <code>PumpkinDebug.old.log</code>.</p>
+<ul>
+  <li><b>Your setup:</b> the game folder, your Windows version and memory, and every installed mod with its version, whether it is on, whether its DLL is there and what it needs.</li>
+  <li><b>The loader log:</b> every line of <code>PumpkinLoader.log</code> is copied in, so everything is on one timeline.</li>
+  <li><b>Slow frames:</b> each frame that takes longer than a quarter of a second.</li>
+  <li><b>Heartbeat:</b> once a minute, your frames per second and where you are.</li>
+</ul>
+<p>All my other mods need it: installing any of them from <b>GET MODS</b> installs PumpkinDebug too.</p>
+<h2>Install</h2>
+<ol class="steps">
+  <li><strong>The easy way</strong>Open <code>PumpkinLoader.exe</code>, go to <b>MANAGE MODS → GET MODS</b>, pick <b>PumpkinDebug</b> and install it.</li>
+  <li><strong>By hand</strong>Press <b>Download</b> above and unzip it into <code>&lt;game&gt;\PumpkinOnline\Binaries\Win64\PumpkinLoader\Mods\PumpkinDebug\</code>. The folder must hold <code>PumpkinDebug.dll</code>, <code>mod.json</code> and <code>debug.ini</code>.</li>
+  <li><strong>Play</strong>Start the game with <b>LAUNCH GAME</b> (or Play in Steam). The loader's <b>CONSOLE</b> shows that the mod loaded.</li>
+</ol>
+<h2>Hunting a bug</h2>
+<table><tr><th>Key</th><th>Command</th><th>What it writes</th></tr><tr><td><b>F10</b></td><td><code>debug</code></td><td>A snapshot: where you are, your speed and collision capsule, the camera, what is under the crosshair, the actors within 8 m, and every part of your character (shown or hidden, its hidden bones).</td></tr><tr><td><b>F11</b></td><td><code>debug watch 5</code></td><td>For a few seconds, every frame: the camera and every mesh that comes within 40 cm of it. Made for graphics glitches right in front of the camera.</td></tr></table>
+<p>Commands work <a href="../docs/tools.html#chat">in the game chat</a> with a <code>/</code> in front (press <b>/</b> in the game), or on the loader's <b>CONSOLE</b> page. Something strange on screen? Press <b>F11</b> while it happens, then send <code>PumpkinDebug.log</code> along with your bug report.</p>
+<h2>Settings: debug.ini</h2>
+<table><tr><th>Setting</th><th>Default</th><th>What it does</th></tr><tr><td><code>Snapshot</code></td><td>0x79 (F10)</td><td>Snapshot key, a Windows virtual-key code</td></tr><tr><td><code>Watch</code></td><td>0x7A (F11)</td><td>Camera watch key</td></tr><tr><td><code>Seconds</code></td><td>5</td><td>How long the camera watch runs</td></tr><tr><td><code>NearCm</code></td><td>40</td><td>How close to the camera a mesh must come to be listed</td></tr><tr><td><code>NearbyMetres</code></td><td>8</td><td>The snapshot lists actors this close to you</td></tr><tr><td><code>HitchMs</code></td><td>250</td><td>Frames slower than this are logged</td></tr><tr><td><code>HeartbeatSeconds</code></td><td>60</td><td>How often the heartbeat line is written (0 = off)</td></tr><tr><td><code>CopyLoaderLog</code></td><td>1</td><td>Copy every PumpkinLoader.log line in (0 = off)</td></tr></table>
+<h2 id="for-modders">For modders</h2>
+<p>Put <code>"Dependencies": ["PumpkinDebug"]</code> in your <code>mod.json</code> and PumpkinDebug loads before your mod, so your C++ mod can write its own lines into the log:</p>
+<pre data-lang="cpp">using PD_WriteFn = void (*)(const char* mod, const char* text);
+auto write = reinterpret_cast&lt;PD_WriteFn&gt;(GetProcAddress(GetModuleHandleA("PumpkinDebug.dll"), "PD_Write"));
+if (write) write("MyMod", "the greenhouse was placed");</pre>
+<p>The line shows up as <code>[12:34:56.789] [MyMod] the greenhouse was placed</code>, between the loader's lines.</p>
+<h2>Build it yourself</h2>
+<p>You need CMake 3.20+, Visual Studio (MSVC x64) and a copy of <a href="https://github.com/surgamingoninsulin/PumpkinLoader">PumpkinLoader</a> for its headers.</p>
+<pre data-lang="bat">cmake -B build -A x64
+cmake --build build --config Release</pre>
+<p>On every push to <code>main</code>, GitHub Actions builds the mod and publishes a release with the zip.</p>
+</main>
+</div>
+
+<script src="../assets/js/api-data.js?v=5"></script>
+<script src="../assets/js/site.js?v=5"></script>
+</body>
+</html>

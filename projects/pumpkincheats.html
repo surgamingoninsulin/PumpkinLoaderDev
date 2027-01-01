@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PumpkinCheats · PumpkinLoaderDev</title>
-<meta name="description" content="God mode, flying, noclip and fast walking, each on a hotkey.">
+<meta name="description" content="God mode, flying, noclip and fast walking, each on a hotkey, plus commands that give you items and money.">
 <link rel="icon" href="../assets/img/icon.png">
-<link rel="stylesheet" href="../assets/css/site.css?v=4">
+<link rel="stylesheet" href="../assets/css/site.css?v=5">
 </head>
 <body class="home" data-root="../" data-page="projects/pumpkincheats.html">
 
@@ -18,14 +18,14 @@
     <div>
       <span class="pill dll">DLL MOD</span>
       <h1>PumpkinCheats</h1>
-      <p class="lead">God mode, flying, noclip and fast walking, each on a hotkey.</p>
+      <p class="lead">God mode, flying, noclip and fast walking, each on a hotkey, plus commands that give you items and money.</p>
     </div>
   </div>
   <div class="project-actions">
     <div class="download"><a class="btn download-btn" data-release="surgamingoninsulin/PumpkinCheats" data-asset="zip" data-file="PumpkinCheats.zip" href="https://github.com/surgamingoninsulin/PumpkinCheats/releases/latest">⬇️ Download PumpkinCheats</a><small data-release-note>Downloads PumpkinCheats-&lt;version&gt;.zip, the newest version, from GitHub</small></div>
     <a class="btn" href="https://github.com/surgamingoninsulin/PumpkinCheats" target="_blank" rel="noopener">🐙 View on GitHub</a>
   </div>
-  <div class="facts"><div><span>Type</span><b>DLL mod</b></div><div><span>PumpkinLoader</span><b>0.7.0 or newer</b></div><div><span>Pumpkin Days</span><b>1.0.6</b></div><div><span>License</span><b>GPL-3.0</b></div></div>
+  <div class="facts"><div><span>Type</span><b>DLL mod</b></div><div><span>PumpkinLoader</span><b>0.7.0 or newer</b></div><div><span>Pumpkin Days</span><b>1.0.6</b></div><div><span>Needs</span><b>PumpkinDebug</b></div><div><span>License</span><b>GPL-3.0</b></div></div>
 <h2>What it does</h2>
 <p>God mode (stamina never drops, no damage), flying, noclip and fast walking. Handy for exploring the world, testing your own mods, or just farming without running out of energy.</p>
 <h2>Install</h2>
@@ -35,10 +35,17 @@
   <li><strong>Play</strong>Start the game with <b>LAUNCH GAME</b> (or Play in Steam). The loader's <b>CONSOLE</b> shows that the mod loaded.</li>
 </ol>
 <h2>Hotkeys</h2>
-<table><tr><th>Key</th><th>Cheat</th><th>Console command</th></tr><tr><td><b>F6</b></td><td>God mode: stamina stays full, no damage</td><td><code>god</code></td></tr><tr><td><b>F7</b></td><td>Fly (collision stays on)</td><td><code>fly</code></td></tr><tr><td><b>F8</b></td><td>Noclip: fly through walls and floors</td><td><code>noclip</code></td></tr><tr><td><b>F9</b></td><td>Fast walking on / off</td><td><code>speed</code> or <code>speed 3</code></td></tr><tr><td><b>Space</b></td><td>Go up while flying</td><td></td></tr><tr><td><b>Left Ctrl</b></td><td>Go down while flying</td><td></td></tr></table>
+<table><tr><th>Key</th><th>Cheat</th><th>Command</th></tr><tr><td><b>F6</b></td><td>God mode: stamina stays full, no damage</td><td><code>god</code></td></tr><tr><td><b>F7</b></td><td>Fly (collision stays on)</td><td><code>fly</code></td></tr><tr><td><b>F8</b></td><td>Noclip: fly through walls and floors</td><td><code>noclip</code></td></tr><tr><td><b>F9</b></td><td>Fast walking on / off</td><td><code>speed</code> or <code>speed 3</code></td></tr><tr><td><b>Space</b></td><td>Go up while flying</td><td></td></tr><tr><td><b>Left Ctrl</b></td><td>Go down while flying</td><td></td></tr></table>
+<p>Every command works <a href="../docs/tools.html#chat">in the game chat</a> with a <code>/</code> in front (press <b>/</b> in the game), or on the loader's <b>CONSOLE</b> page: <code>/god</code>, <code>/fly</code> …</p>
+<h2>Items and money</h2>
+<p>Type these <a href="../docs/tools.html#chat">in the game chat</a> with a <code>/</code> in front (press <b>/</b> in the game), or on the loader's <b>CONSOLE</b> page:</p>
+<table><tr><th>Command</th><th>What it does</th></tr><tr><td><code>give &lt;item&gt; [amount]</code></td><td>Puts items in your bag, e.g. <code>/give Potato 20</code>. Any capitals work, and part of a name is enough when only one item matches.</td></tr><tr><td><code>items [text]</code></td><td>Lists the item names, e.g. <code>/items seed</code>.</td></tr><tr><td><code>money &lt;amount&gt;</code></td><td>Adds coins, e.g. <code>/money 5000</code>. A negative amount takes coins; <code>money</code> alone shows how many you have.</td></tr></table>
+<p>Items go through the game's own pickup, so they stack like normal items; with a full bag you get what fits.</p>
 <h2>Settings: cheats.ini</h2>
 <table><tr><th>Setting</th><th>Default</th><th>What it does</th></tr><tr><td><code>SpeedMultiplier</code></td><td>2.5</td><td>How much faster you walk with speed on</td></tr><tr><td><code>FlySpeed</code></td><td>1500</td><td>Speed while flying or noclipping</td></tr></table>
 <p>The hotkeys are in <code>[Keys]</code>: change them in PumpkinLoader (<b>MANAGE MODS → Settings</b>) with click-and-press buttons. Set a key to <code>0</code> to turn it off.</p>
+<h2>Needs PumpkinDebug</h2>
+<p>PumpkinCheats needs <a href="pumpkindebug.html">PumpkinDebug</a>, the debug log every PumpkinLoader mod of mine uses. PumpkinLoader 0.7.8 and newer install it for you when you install PumpkinCheats from <b>GET MODS</b>. Added by hand without it, the mod's card turns <b>purple</b> and it does not load until PumpkinDebug is installed.</p>
 <h2>Build it yourself</h2>
 <p>You need CMake 3.20+, Visual Studio (MSVC x64) and a copy of <a href="https://github.com/surgamingoninsulin/PumpkinLoader">PumpkinLoader</a> for its headers.</p>
 <pre data-lang="bat">cmake -B build -A x64
@@ -47,7 +54,7 @@ cmake --build build --config Release</pre>
 </main>
 </div>
 
-<script src="../assets/js/api-data.js?v=4"></script>
-<script src="../assets/js/site.js?v=4"></script>
+<script src="../assets/js/api-data.js?v=5"></script>
+<script src="../assets/js/site.js?v=5"></script>
 </body>
 </html>
